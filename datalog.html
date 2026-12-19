@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Datalog · mhd</title><link rel="stylesheet" href="assets/style.css"></head><body><main><h1>Datalog</h1>
+<p class="lead">What the ECU's serial port sends. A logging tool gets what the ROM's serial code sends.</p>
+
+<h2>UART</h2>
+<table><tr><th></th><th>MSM66207 (P28, P30)</th><th>MSM66911 (P13)</th></tr>
+<tr><td>Transmit / receive buffer</td><td><code>STBUF</code> 51h / <code>SRBUF</code> 55h</td><td>7Ch / 7Dh</td></tr>
+<tr><td>Receive / transmit interrupt</td><td>IRQ 1 (vector 000Ah) / IRQ 2 (000Ch)</td><td>IRQ 12, <code>SRSTAT.7</code> / <code>.6</code></td></tr>
+<tr><td>Bit time</td><td><code>16 × (256 − STTMR)</code> machine cycles</td><td><code>16 × (STTMR + 1)</code></td></tr></table>
+<p>A character is ten bits. Reload 0xF8 on the 66207 gives 39062 baud (the "38400" of every tuning tool), 0xFB gives 62500. On the P13, 0x20 = 9600, 0x07 = 39063, 0x04 = 62500.</p>
+
+<h2>HTS protocol</h2>
+<table><tr><th>Command</th><th>Answer</th></tr>
+<tr><td><code>10h</code></td><td><code>CDh</code></td></tr>
+<tr><td><code>20h</code></td><td>the 52-byte frame (list at 522Fh)</td></tr>
+<tr><td><code>30h</code></td><td>shorter frame (19 entries)</td></tr>
+<tr><td><code>50h</code></td><td>clears the trouble code bytes, answers 50h</td></tr>
+<tr><td><code>6xh..Axh</code></td><td><code>x</code> argument bytes follow, then ROM / RAM reads and a write</td></tr>
+<tr><td><code>C0h + n</code></td><td>entry n of the list alone (a word, low byte first)</td></tr>
+<tr><td>other low nibble &gt; 5</td><td><code>EEh</code></td></tr></table>
+<p>Frame time: 53 characters at 39062 baud = 13.6 ms. The transmit side walks a list in ROM: an entry below 8000h sends that RAM byte, bit 15 set sends the RAM word (low then high), a zero ends the list and sends the byte sum of everything sent.</p>
+<h3>The 52-byte frame (b20rdx)</h3>
+<table><tr><th>Bytes</th><th>Field</th></tr>
+<tr><td>0–5</td><td>ECT, IAT, O2, BARO, MAP, TPS (raw A/D bytes)</td></tr>
+<tr><td>6–7</td><td>RPM period word; <code>rpm = 1 875 000 / word</code></td></tr>
+<tr><td>8</td><td>active options #1</td></tr>
+<tr><td>9–11</td><td>low-cam row, high-cam row, MAP column (table position)</td></tr>
+<tr><td>12–15</td><td>MIL (trouble code) bytes</td></tr>
+<tr><td>16</td><td>VSS</td></tr>
+<tr><td>17–18</td><td>injector word</td></tr>
+<tr><td>19–20</td><td>ignition final, ignition table</td></tr>
+<tr><td>21–23</td><td>inputs #2, outputs #1, active options #2</td></tr>
+<tr><td>24–25</td><td>ELD, battery</td></tr>
+<tr><td>26</td><td>ECT fuel correction</td></tr>
+<tr><td>27–32</td><td>O2 short, O2 long, IAT fuel correction (words)</td></tr>
+<tr><td>33–37</td><td>VE fuel, ECT ign, IAT ign, gear ign, gear fuel corrections</td></tr>
+<tr><td>38–39</td><td>inputs active #1, active options #3</td></tr>
+<tr><td>40–42</td><td>boost controller base duty, duty, target</td></tr>
+<tr><td>43</td><td>active options #4</td></tr>
+<tr><td>44–45</td><td>EGR, B6</td></tr>
+<tr><td>46–48</td><td>unnamed</td></tr>
+<tr><td>49–50</td><td>IACV duty word</td></tr>
+<tr><td>51</td><td>byte sum (checksum) of bytes 0–50</td></tr></table>
+<p>Raw sensor bytes become volts with <code>byte × 5 / 255</code> (see <a href="formulas.html">Formulas</a>). Trouble codes are in bytes 12–15; clearing sends <code>50h</code> between two frames. The A/D bytes are sent as the ECU holds them: larger ECT / IAT = colder.</p>
+
+<h2>QD3 / Crome protocol</h2>
+<table><tr><th>Command</th><th>Answer</th></tr>
+<tr><td><code>ABh</code></td><td><code>BCh</code> (ping)</td></tr>
+<tr><td><code>46h</code> ('F')</td><td>41 bytes: <code>46h</code>, <code>26h</code>, 38 RAM bytes, byte sum of the first 40</td></tr>
+<tr><td><code>43h</code> ('C')</td><td>sets a flag and resets the ECU</td></tr>
+<tr><td>other</td><td><code>3Fh</code> ('?')</td></tr></table>
+<p>Packet fields (b20crome): rpm period word, injector word, ignition, knock, O2, P1 (bit 0 = VTEC), VSS, battery, MAP, baro, TPS, raw A/D bytes (IAT first, ECT last), codes in bytes 36–39. There is no known fuel pump bit; cranking is guessed from rpm below 400.</p>
+
+<h2>Checksum</h2>
+<pre><code>def ok(frame):            # frame = list of ints, last one is the sum
+    return sum(frame[:-1]) &amp; 0xFF == frame[-1]</code></pre>
+
+<h2>Choosing a protocol</h2>
+<table><tr><th>ROM</th><th>Protocol</th><th>Speed</th></tr>
+<tr><td>HTS 1.15 (b20rdx and relatives, P28 and P13 builds)</td><td>HTS: ask with <code>20h</code>, 52-byte frame</td><td>39062 baud ("38400")</td></tr>
+<tr><td>Crome Gold</td><td>QD3: <code>ABh</code> ping, then <code>46h</code>, 41-byte packet</td><td>39062 baud</td></tr></table>
+</main><script src="assets/site.js"></script></body></html>

@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How it works · mhd</title><link rel="stylesheet" href="assets/style.css"></head><body><main><h1>How it works</h1>
+<p class="lead">What the stock HTS / P28 program does between "a crank tooth arrived" and "an injector opens / a coil fires". Addresses refer to the HTS 1.15 image; see <a href="firmware/hts.html">HTS firmware</a> for the code and RAM maps.</p>
+
+<h2>The big picture</h2>
+<pre><code>sensors ──A/D──▶ filtered bytes ─┐
+crank tooth ──IRQ──▶ rpm, angle ─┼─▶ fuel map(rpm, MAP) × trims + corrections + dead time ─▶ injector pulse
+cam / TDC ────────▶ cylinder ────┤   ignition map(rpm, MAP) + corrections                ─▶ spark angle + dwell
+switches ─────────▶ checks ──────┘   VTEC / fan / A/C / idle / rev limit / features      ─▶ outputs (82C55, PWM)</code></pre>
+<p>Almost everything is an 8-bit sensor byte looked up in a table with linear interpolation. There is no air-mass model: the maps <i>are</i> the model. Real-time work is done in interrupts; the main loop is a cooperative scheduler for the slow work (idle control, diagnostics, features).</p>
+
+<h2>Crank angle and rpm</h2>
+<p>The crank sensor makes a tooth signal (P28: 24 per cam revolution; P13: 12 per crank revolution). A cam signal (CYP, once per cam revolution) re-zeroes the tooth counter, and TDC marks (4 per cam revolution) identify the cylinder. The ROM measures the time between teeth with a free-running timer and derives:</p>
+<ul><li>the <b>crank period word</b> (averaged over the teeth of a cycle) &mdash; the value HTS stores for rpm thresholds and sends in the datalog;</li>
+<li>the <b>angle</b>: injection and spark are scheduled as "N teeth ahead plus a fraction of a tooth".</li></ul>
+<div class="eq">rpm = 1 875 000 / period_word</div>
+<p>Two crank modes exist. In <b>normal</b> mode the CKP teeth drive everything. If the CKP activity counter runs down (no teeth), the supervisor drops to a coarse <b>TDC-only fallback</b> that also needs a minimum engine speed.</p>
+
+<h2>Fuel</h2>
+<div class="eq">pulse = INJ_MULT × ( FUEL_map(rpm, MAP) × OverallFT + corrections ) + battery offset</div>
+<ul>
+<li><b>Base</b>: the fuel map for the active cam (low cam or, with VTEC engaged, high cam), 24 MAP columns by 20 rpm rows, interpolated. Dual-map and Alpha-N options can swap or index it differently.</li>
+<li><b>Corrections</b>: coolant (ECT) fuel, post-start enrichment (decays after start), intake-air (IAT), closed-loop O2 trim and VE map, gear correction, acceleration (tip-in) and tip-out trims, cranking fuel while starting.</li>
+<li><b>Trims</b>: <code>OverallFT</code> scales the map value; <code>INJ_MULT</code> scales the whole fuel part, after every correction. See <a href="formulas.html#injector-dead-time-and-pulse">the pulse lab</a>.</li>
+<li><b>Battery offset</b>: the injector opens later on a weak battery; a 7-point table adds a voltage-dependent time (467 µs at 14.2 V, 2048 µs at 8.1 V on the stock calibration).</li></ul>
+<h3>Cuts</h3>
+<p>Rev limiter (separate set / reset points for low and high cam, optionally by gear or coolant), deceleration fuel cut (closed throttle and low MAP above a speed, resumed below a lower rpm), vacuum-leak cut, A/C and ECT protection limits. Fuel or ignition cut can be chosen for the limiter; an ignition cut can add fuel or retard to soften it.</p>
+<h3>Acceleration enrichment</h3>
+<p>A fast throttle rise looks up an amount by rpm band, scaled by coolant, then decays in stages. A tip-out trim removes fuel on a fast fall. Tip-in also pulls the spark back (below).</p>
+
+<h2>How an injector is driven (P28)</h2>
+<p>The ROM stages the <i>next</i> state of the four injectors on P2.0–P2.3 (active low) and clocks them into an output latch (74HC175) with a rising edge of timer 0's real-time output (P3.4):</p>
+<ul><li><b>open now</b>: write the state to P2, then make the edge by hand (<code>ORB TCON0,#4</code> / <code>ANDB TCON0,#0FBh</code>);</li>
+<li><b>close at a set time</b>: write the end time to <code>TMR0</code>; with TRBUF = 1 the compare match makes the edge by itself, with no interrupt latency;</li>
+<li>after a close, the timer-0 handler advances a three-entry close queue and stages the next state.</li></ul>
+<p>Widths are in 3.2 µs counts (P13: 4 µs); a width below <code>0xC0</code> counts is treated as no fuel. Injection is sequential, rotating 0 → 1 → 2 → 3, once per engine cycle each. The P13 drives injectors 1..4 from one-shot outputs P3.4..P3.7 instead.</p>
+<p><b>Injector phase</b>: how many teeth ahead of the cylinder the injection <i>ends</i>. Four values (hot / cold × low / high load; index = (coolant ≥ 0xA1 ? 3 : 0) + (MAP below 0x95 ? 1 : 0)); BMTune shows <code>570 − byte × 15</code> degrees.</p>
+
+<h2>Ignition</h2>
+<div class="eq">advance = IGN_map(rpm, MAP) + ECT corr + IAT corr + gear corr + idle corr − tip-in retard − knock retard</div>
+<p>The map value is a byte in quarter degrees (<code>deg = byte / 4 − 6</code>). The main loop turns advance, dwell time and rpm into a <b>tooth plus a fraction</b> for dwell start and for spark; the crank interrupt latches and multiplies. Spark is a rising edge of the coil command (low = coil charging).</p>
+<ul><li><b>Dwell</b>: coil on-time by rpm and battery voltage (tables <code>DwellBase*</code>, <code>DwellBattery</code>).</li>
+<li><b>Tip-in retard</b>: hot and at low rpm and speed, a quick throttle rise pulls the spark back briefly, then lets it return.</li>
+<li><b>Idle ignition control</b>: advance moves with the rpm error to help hold idle.</li>
+<li><b>Knock</b>: a retard word from the knock board input where fitted (P30 / P13).</li>
+<li><b>Ignition cut</b> (rev limit / launch / shift): delays in 10 ms steps.</li></ul>
+<div class="note">The RAM value of "ignition final" (<code>0x35B</code>) is not the spark at the pin: the spark timer is loaded from <code>0x248 = 0x35B + 0x247</code>, where <code>0x247</code> is a rpm-dependent term (0 at 800 rpm, about 7.6° at 7000). To know the real spark, measure the pin.</div>
+
+<h2>VTEC</h2>
+<p>The solenoid is driven when the engage conditions hold: rpm and throttle at or above the engage points (separate for high and low load: stock 5700 rpm with TPS about 28 %, and 5500 rpm with about 15 %), coolant warm enough (<code>VtecECTMin</code>), MAP above <code>VtecLoadMin</code>, speed above <code>VtecVSSMin</code>. It disengages after an rpm drop of <code>VtecDelay</code>. The speed, temperature, error (DTC 21) and pressure-switch checks can each be disabled (<code>0xFF</code> = check off). While engaged, the high-cam fuel and ignition maps replace the low-cam ones. Two inputs close the loop: the oil-pressure switch (D6 on the plug) and the solenoid feedback line.</p>
+
+<h2>Idle, fan, A/C</h2>
+<ul>
+<li><b>Idle</b>: target rpm from a coolant table (moving and stopped rows); a PI loop on the rpm error drives the idle air control valve (PWM, played out by timer 1). A/C and gear add load terms; an idle-learn value is kept.</li>
+<li><b>Fan</b>: on when coolant is hot (<code>FANECT</code>) or by condition; off below a speed (<code>FANVSS</code>); output pin selectable.</li>
+<li><b>A/C</b>: the clutch follows the switch with a delay; cut-off above an rpm / throttle / speed (<code>ACCutRPM</code>, <code>ACCutTPS</code>, <code>ACCVSSMax</code>); idle recovery cut and resume points.</li></ul>
+
+<h2>Faults and the check-engine lamp</h2>
+<p>A sensor outside its range for long enough sets a code (pending bits, then latched copies stored with a checksum). The lamp blinks the code: long blinks for the tens, short blinks for the ones. Jumpering the service check connector (SCS to SG2 on the plug) makes the lamp show the stored codes; the datalog link can read the same four MIL bytes and clear them with command <code>50h</code>. Selected checks (codes 13, 14, 16, 20, 21, 23 and others) can be disabled in the calibration.</p>
+</main><script src="assets/site.js"></script></body></html>

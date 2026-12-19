@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crome Gold firmware · mhd</title><link rel="stylesheet" href="../assets/style.css"></head><body><main><p class="crumb"><a href="../firmware.html">Firmware</a> › Crome Gold</p>
+<h1>Crome Gold</h1>
+<p class="lead">CromeGold is a 32 KB OKI MSM66207 ROM of the Crome family (image <code>b20crome.bin</code>). Its code is close kin to HTS115: the annotated disassembly takes many labels and comments from HTS where the code is instruction-for-instruction identical (those comments are tagged <code>[H]</code> and credited to bmgjet). The calibration layout is different.</p>
+<div class="note">Everything here comes from the annotated disassembly <code>CromeGold.asm</code>, where each label carries its ROM address. Names inherited from HTS are marked "not independently verified" in the source; treat them as hypotheses.</div>
+
+<h2>ROM</h2>
+<h3>Image layout</h3>
+<table><tr><th>Range</th><th>What</th></tr>
+<tr><td><code>0000..0027</code></td><td>Interrupt vectors: reset (<code>int_start</code>), BRK, watchdog, NMI, INT0, serial rx / tx / rx-BRG, timers 0..3, A/D, PWM, serial tx-BRG, INT1. Unused sources point at a spurious-interrupt trap.</td></tr>
+<tr><td><code>0028..0037</code></td><td>VCAL helper vectors: <b>0..3</b> table interpolation (at <code>4E62</code>, <code>4EC0</code>, <code>4E9C</code>, <code>4EAE</code>: lookup, search with stride 3, clamp with stride 2, clamp with stride 3), <b>4</b> background task scheduler, <b>5, 6</b> saturating signed add, <b>7</b> negate if signed</td></tr>
+<tr><td><code>0038</code></td><td>Code start (<code>43 00 60 F3</code>), then <code>int_NMI</code></td></tr>
+<tr><td><code>0038..5FFF</code></td><td>Code with small data tables embedded</td></tr>
+<tr><td><code>6000..601B</code></td><td>A row of <b>switch bytes</b> (feature enables read by the code; see below)</td></tr>
+<tr><td><code>601C..6021</code></td><td>Six injector phase bytes (crank degrees; value order unknown)</td></tr>
+<tr><td><code>6022..7FFF</code></td><td>Tables and curves (below), scalers at <code>6E5A..</code>, the four main maps, multiway select / apply tables</td></tr></table>
+
+<h3>Main tables</h3>
+<p>The Crome family keeps the HTS map shapes: 24 columns × 20 rows with rows 24 bytes apart, only 10 MAP columns of each row reachable. Tables start <code>0x13</code> bytes lower than in HTS.</p>
+<table><tr><th>What</th><th>Address</th><th>Notes</th></tr>
+<tr><td>MAP axis (10 points)</td><td><code>6E5A</code></td><td>kPa = byte × 0.72941 − 7, the HTS default scale (−70 mbar at byte 0, 7.294 mbar per count); the gold image's axis ends at 0x98 = 1039 mbar</td></tr>
+<tr><td>rpm axis, low cam (20)</td><td><code>6E72</code></td><td>rpm byte codec</td></tr>
+<tr><td>rpm axis, high cam (20)</td><td><code>6E86</code></td><td>linear rpm codec</td></tr>
+<tr><td>Fuel, low cam</td><td><code>6E9A</code></td><td>column multipliers at <code>707A</code> (÷ 4); cell = byte × multiplier</td></tr>
+<tr><td>Fuel, high cam</td><td><code>7092</code></td><td>column multipliers at <code>7272</code></td></tr>
+<tr><td>Ignition, low cam</td><td><code>728A</code></td><td>degrees = byte × 0.25 − 6</td></tr>
+<tr><td>Ignition, high cam</td><td><code>746A</code></td><td></td></tr></table>
+<p>Cells beyond the 10 reachable MAP columns and the VE maps are not described.</p>
+<h3>Curves</h3>
+<div class="dt" data-var="CROME_CFG.curves" data-cols="Address,Curve,Shape" data-limit="30"></div>
+<table><tr><th>Curve</th><th>Encoding</th></tr>
+<tr><td>Dead time by battery</td><td>x: byte × 0.0963 V; y: word × 3.2 µs (7 entries, 3 bytes each)</td></tr>
+<tr><td>Cranking fuel by coolant</td><td>x: thermistor lookup (17-entry table, 141 °C … −26 °C); y: word × 3.2 µs</td></tr>
+<tr><td>Cranking factor by rpm / MAP</td><td>y: byte × 0.78125 %</td></tr>
+<tr><td>Post-start fuel / IAT fuel</td><td>y: word × 0.0030518 (25 = no extra fuel for post-start; % for IAT)</td></tr>
+<tr><td>Dwell multiplier by battery</td><td>x: byte × 0.052 + 6.26 V; y: byte × 0.015625 (×)</td></tr>
+<tr><td>Target idle by coolant</td><td>two rows (moving, stopped) of ECT byte + period word</td></tr></table>
+
+<h3>Switch bytes and settings of the <code>0x6000</code> block</h3>
+<p>The block is not a parameter list like HTS: it is a row of enable bytes whose bits get copied into RAM flags at boot (for example "switch 227.6" = RAM <code>0x227</code> bit 6). The source lists where each one is read.</p>
+<div class="dt" data-var="CROME_CFG.cfg" data-cols="Address,Name,Where it is used" data-limit="60"></div>
+<p>Rev limit, closed loop, tip-in, knock and idle-PID tables of this ROM have a different layout from HTS and are not described.</p>
+
+<h3>Labelled routines</h3>
+<p>Routines whose label carries an address in the annotated source (others carry structural names built from what the code does, such as <code>ignmap_*</code>, <code>vtec_*</code>, <code>idle_*</code>, <code>crank_*</code>).</p>
+<div class="dt" data-var="CROME_CODE" data-cols="Address,Label" data-mono="1" data-limit="60"></div>
+
+<h3>Notable code</h3>
+<table><tr><th>Where</th><th>What</th></tr>
+<tr><td><code>int_NMI</code> (0x38+)</td><td>NMI path: snapshots DP, polls P4.1, reprograms ports, timers and A/D, and prepares STOP/HALT by the unlock write sequence to <code>STPACP</code> (5, then 10), then sets <code>SBYCON</code></td></tr>
+<tr><td><code>int_timer_0</code></td><td>timer-0 handler: shifts bit patterns through the staged injector state (the stock P28 uses its timer-0 match as the injector close queue)</td></tr>
+<tr><td><code>int_serial_rx</code> (<code>01FD</code>) / <code>int_serial_tx</code> (<code>023C</code>)</td><td>QD3 datalog commands and the 41-byte packet; share a register bank <code>LRB = 6Fh</code> at <code>378h</code></td></tr>
+<tr><td><code>int_serial_rx_BRG</code> (<code>03DC</code>)</td><td>crank-angle state machine: per-tooth work, tooth counter at <code>12A</code> (0..23), cam sync from <code>112.7</code> / <code>113.0</code></td></tr>
+<tr><td><code>int_PWM_timer</code></td><td>PWM timer interrupt handler</td></tr>
+<tr><td><code>vtec_*</code></td><td>VTEC state machine with a debounce counter (<code>195</code> / <code>196</code>), and an oil-pressure gate (<code>115.1</code>)</td></tr>
+<tr><td><code>dwell_*</code>, <code>ign_sum_*</code>, <code>ignmap_*</code></td><td>ignition sum with clamping at 0xFF, knock retard (<code>23F</code>), idle ignition (<code>240</code>), ignition map result (<code>244</code> / <code>246</code>)</td></tr></table>
+
+<h2>RAM</h2>
+<p>Crome's RAM layout is HTS-like but not identical, and most variables only have structural names (<code>ramXXX</code> = RAM address XXXh, <code>stk</code> = user-stack frame slot). The names that were given deliberately:</p>
+<table><tr><th>Address</th><th>Name</th><th>Meaning</th></tr>
+<tr><td><code>00A2</code></td><td><code>adc_Ch6_word</code></td><td>16-bit copy of ADCR6 (MAP channel)</td></tr>
+<tr><td><code>00A6</code></td><td><code>TPS_pct</code></td><td>throttle; inherited name, HTS equivalent 0xBE, not independently verified</td></tr>
+<tr><td><code>00BF</code></td><td><code>adc_Ch5_new</code></td><td>copy of ADCR5H</td></tr>
+<tr><td><code>00C1</code></td><td><code>coolantTempByte</code></td><td>processed coolant temperature. Renamed from <code>ZoneIndex</code> because 26 matched code sites map it to HTS <code>0xD9</code>; Crome also stamps it with <code>03Bh</code> on an ECT fault (at <code>0x2489</code>)</td></tr>
+<tr><td><code>00C2</code> / <code>00C3</code></td><td><code>ECT_raw</code> / <code>IAT_raw</code></td><td>loaded from ADCR0H / <code>[003BEh]</code> and <code>[003C5h]</code>; names inherited, not verified (HTS <code>0xDA</code> / <code>0xDB</code>)</td></tr>
+<tr><td><code>00C5</code> / <code>00C6</code></td><td><code>TPS2_raw</code> / <code>TPS2_rate</code></td><td>last ADCR2H sample and its absolute change since the previous one</td></tr>
+<tr><td><code>00CC</code></td><td><code>adc_Ch4_word</code></td><td>16-bit copy of ADCR4</td></tr>
+<tr><td><code>5E59</code> (a ROM constant)</td><td><code>vssSpeedNumerator</code></td><td>speed = (3 × 10000h + numerator) / pulse period</td></tr></table>
+<h3>What the QD3 datalog reads</h3>
+<p>The packet is built from a list of RAM addresses at <code>0290h</code>:</p>
+<table><tr><th>Field</th><th>RAM</th></tr>
+<tr><td>rpm period word</td><td>0AC</td></tr><tr><td>injector word</td><td>1C6</td></tr><tr><td>ignition</td><td>35C</td></tr><tr><td>knock</td><td>243</td></tr><tr><td>O2</td><td>0C2</td></tr>
+<tr><td>P1 (bit 0 = VTEC)</td><td>22</td></tr><tr><td>VSS</td><td>0B4</td></tr><tr><td>battery</td><td>0C3</td></tr><tr><td>MAP</td><td>0A3</td></tr><tr><td>baro</td><td>ADCR7H</td></tr><tr><td>TPS</td><td>0B9</td></tr>
+<tr><td>raw A/D bytes (IAT first, ECT last)</td><td>3C0..3C8</td></tr><tr><td>trouble codes</td><td>112..115</td></tr></table>
+<p>Compare with HTS, where the rpm period word is at <code>0C4</code>, ignition at <code>35B</code> and the injector word at <code>19E</code>: the two layouts are related but not shifted by a constant.</p>
+<script src="../assets/data/crome-cfg.js"></script><script src="../assets/data/crome-code.js"></script><script src="../assets/fw.js"></script>
+</main><script src="../assets/site.js"></script></body></html>

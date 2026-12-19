@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Honda ECU notes · mhd</title><link rel="stylesheet" href="assets/style.css"></head><body><main><h1>Honda OBD1 ECU notes</h1>
+<p class="lead">How the Honda OBD1 ECUs, their firmwares and the tuning maths work: a reference with photos, plug maps and calculators.</p>
+<div class="cards">
+ <div class="card"><h3><a href="ecus.html">ECUs</a></h3><p>Every OBD1 Civic / Integra / Prelude / Accord ECU with a photo, a page and, for the Civic / Integra family, an interactive plug map.</p></div>
+ <div class="card"><h3><a href="firmware.html">Firmware</a></h3><p>ROM and RAM breakdowns of Honda Tuning Suite 1.15 and of Crome Gold.</p></div>
+ <div class="card"><h3><a href="how-it-works.html">How it works</a></h3><p>From a crank tooth to an injector pulse and a spark.</p></div>
+ <div class="card"><h3><a href="formulas.html">Formulas</a></h3><p>Sensor bytes, rpm codecs, Q15, dead time, injector swaps and interpolation, each with live inputs and a self-test.</p></div>
+ <div class="card"><h3><a href="datalog.html">Datalog</a></h3><p>The HTS and QD3 serial protocols and their frames.</p></div>
+</div>
+<h2>Evidence tags</h2>
+<table><tr><th>Tag</th><th>Meaning</th></tr>
+<tr><td><span class="tag">M</span></td><td>Measured on a real board or car.</td></tr>
+<tr><td><span class="tag">R</span></td><td>Read from a stock ROM (disassembly).</td></tr>
+<tr><td><span class="tag">D</span></td><td>Read from the Bomarc 37820-P28-A51 schematic.</td></tr>
+<tr><td><span class="tag">W</span></td><td>From the pgmfi wiki.</td></tr>
+<tr><td><span class="tag">S</span></td><td>Assumed or inferred; not confirmed.</td></tr></table>
+<h2>Sources and credits</h2>
+<ul>
+<li>ECU list, years, cars and photos: PGMFI.ORG library (contributors credited on the original pages; non-commercial share-alike).</li>
+<li>Plug map data: <a href="https://dodo-upgrades.nl/index.php/pinout-obd1/">Dodo Upgrades, OBD1 pinouts</a> and the Pinterest pin <a href="https://www.pinterest.com/pin/obd1-ecu-pinout-schematics--690317449149541652/">OBD1 ECU Pinout Schematics</a>.</li>
+<li>HTS and BMTune addresses come from the reverse-engineered Honda Tuning Suite 1.15 sources; the Crome Gold map from its annotated disassembly (the HTS comments carried into it are credited to bmgjet).</li></ul>
+<div class="note">Not an official Honda document. Tuning an engine can destroy it; check every value against your own car before you burn a chip.</div>
+</main><script src="assets/site.js"></script></body></html>

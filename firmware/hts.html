@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Honda Tuning Suite 1.15 · mhd</title><link rel="stylesheet" href="../assets/style.css"></head><body><main><p class="crumb"><a href="../firmware.html">Firmware</a> › HTS 1.15</p>
+<h1>Honda Tuning Suite 1.15</h1>
+<p class="lead">HTS is the stock Civic / Integra P28 program with a calibration block that tuning software (BMTune) edits <b>in place</b>. It is also built for the P13 board. A "parameter" is a fixed ROM address that the stock code reads; there is no code generation and no checksum on this ROM class.</p>
+
+<h2>ROM</h2>
+<h3>Image layout (32 KB, address = file offset)</h3>
+<table>
+<tr><th>Range</th><th>What</th></tr>
+<tr><td><code>0000..0027</code></td><td>Interrupt vector words: reset (<code>int_start</code>), BRK, watchdog, NMI, INT0, serial rx / tx / rx-BRG, timers 0..3 (match and overflow), A/D, PWM, serial tx-BRG, INT1</td></tr>
+<tr><td><code>0028..0037</code></td><td>Eight VCAL vectors: one-word calls to shared helpers (<code>VCAL 0..2</code> table interpolation, <code>3</code> the background scheduler, <code>4..7</code> saturating add / negate)</td></tr>
+<tr><td><code>003C</code></td><td><code>int_NMI</code>; code runs on from here</td></tr>
+<tr><td><code>003C..5F13</code></td><td>Code, with about 30 small tables inside it. On the P28 image only 35 bytes are free; the P13 image has about 700 bytes free in 15 runs.</td></tr>
+<tr><td><code>5F14..7FFF</code></td><td>The <b>calibration block</b> BMTune edits by address (see below)</td></tr>
+<tr><td><code>7FEF..7FF1</code></td><td>ROM version as ASCII ("115")</td></tr>
+<tr><td><code>7FF5..7FF7</code></td><td>"BMT" file marker</td></tr></table>
+<p>From 1.16 the whole calibration block moves from <code>0x61xx</code> to <code>0x62xx</code>, so every tool keeps one address set per ROM version.</p>
+
+<h3>How the program runs</h3>
+<ol>
+<li><b>Reset</b>: <code>int_start</code> (0x22AF) → <code>int_break</code> (0x22B6, the reset / BRK path). It kicks the watchdog, sets up the peripherals, clears RAM with a self-test, turns the calibration's enable switches into runtime flag bits, then enters the main loop.</li>
+<li><b>Main loop</b> (<code>stack_sanity_check</code>, 0x3359; the loop spans 0x3293..0x45BA). A long chain that calls <code>VCAL 3</code> at many points. <code>vcal_3</code> (0x267E) is a cooperative scheduler: when the tick accumulator (RAM <code>0x9E</code>, counted up by an interrupt) reaches 5 it runs the <b>main task</b> (0x26CA..0x29D1: tick timers, check-engine lamp, vehicle speed, the A/D scan, idle PI control, 82C55 read-back check). Otherwise it runs one of three tasks the main task asked for: <b>task a</b> (0x29D2..0x2E32: switch changes, battery and load flags, idle target and PID) after each engine cycle; <b>task b</b> (0x3221..0x3291) every other 250 ticks; <b>task c</b> (0x314C..0x3220) every 10 ticks.</li>
+<li><b>Interrupts</b> do the real-time work. The CKP tooth is captured by timer 2; its handler requests another interrupt in software (the "serial-RX-BRG" vector, 0x03DC) that does the per-tooth crank-angle bookkeeping; <b>INT1</b> (TDC / cylinder reference) runs the once-per-cycle engine code at normal priority every ((<code>0x124 &amp; 3</code>) + 1)th cycle, from <code>rpm_period_sum_loop</code> (0x06C8) to <code>crank_edge_sync_check</code> (0x2273). Timer 0 match closes injectors; timer 1 plays out the idle valve duty.</li>
+<li><b>Feature chain</b> (<code>crank_cycle_helper1</code>, 0x5439), once per main-loop pass: dual map, cooling fan, AltVtec, three general-purpose outputs, manual boost stages, IAB, and the electronic boost controller.</li>
+<li><b>Serial</b>: receive handler 0x50A4, transmit handler 0x503A, command dispatch table 0x51C1 (16 words, by the command's high nibble), address lists 0x522F (full frame) and 0x5205 (short frame). See <a href="../datalog.html">Datalog</a>.</li></ol>
+<ul><li>Normal interrupt mask is the word at <code>0x0F8</code>; a reduced mask at <code>0x0FA</code> lets only higher-priority sources interrupt a handler. Most handlers start with <code>IE = 0x0FA</code> and MIE on, and end with MIE off and <code>IE = 0x0F8</code>. Timer 1 and the timer 2 capture run with interrupts masked.</li>
+<li>The ROM has two crank modes (IE shadow <code>2BAB</code> normal, <code>A9A3</code> TDC-only fallback); the supervisor drops to the fallback when the CKP activity counter runs down.</li></ul>
+
+<h3>Source files of the C rewrite (a map of the code)</h3>
+<table><tr><th>File</th><th>Covers</th></tr>
+<tr><td><code>boot.c</code></td><td>reset and BRK paths, RAM clear and self tests, calibration switches into flag bits</td></tr>
+<tr><td><code>background.c</code></td><td>scheduler <code>vcal_3</code>, main task, tasks a / b / c, the main loop</td></tr>
+<tr><td><code>crank.c</code></td><td>INT1 and the crank-tooth interrupt: crank decoding up to the once-per-cycle engine code</td></tr>
+<tr><td><code>engine.c</code></td><td>once-per-cycle engine code: fuel, ignition, injector pulses</td></tr>
+<tr><td><code>interrupts.c</code></td><td>interrupt service routines, injector timer scheduling</td></tr>
+<tr><td><code>knock_ign.c</code></td><td>knock and ignition-timing helpers</td></tr>
+<tr><td><code>features.c</code>, <code>boost.c</code>, <code>limiters.c</code></td><td>configurable features, boost control, rev / launch / shift limiters, lean protection, flex fuel</td></tr>
+<tr><td><code>io.c</code>, <code>serial.c</code>, <code>helpers.c</code>, <code>cfgvariant.c</code></td><td>watchdog and 82C55 latches, datalog link, arithmetic and interpolation helpers, feature-enable bookkeeping with a checksum on RAM copies</td></tr></table>
+
+<h3>Calibration block: the tables</h3>
+<p>Addresses for ROM 1.15 (BMTune address = file offset). Each main map is 24 MAP columns × 20 rpm rows.</p>
+<table><tr><th>Table</th><th>Address</th><th>Stock name</th></tr>
+<tr><td>Fuel low cam / high cam</td><td>0x6EAD / 0x70A5</td><td><code>FUEL1_Lo / Hi</code></td></tr>
+<tr><td>Ignition low / high</td><td>0x729D / 0x747D</td><td><code>IGN1_Lo / Hi</code></td></tr>
+<tr><td>Secondary fuel / ignition (dual map)</td><td>0x765F, 0x7857 / 0x7A4F, 0x7C2F</td><td><code>FUEL2_*</code>, <code>IGN2_*</code></td></tr>
+<tr><td>VE (closed-loop correction), axis</td><td>0x7E0F, 0x6E99</td><td><code>VEhi</code>, <code>VE_SCALER</code></td></tr>
+<tr><td>Axes: MAP, rpm lo, rpm hi (S_ copies for map 2)</td><td>0x6E59, 0x6E71, 0x6E85 (0x6E17, 0x6E2F, 0x6E43)</td><td><code>P_MAP_Scaler</code>…</td></tr>
+<tr><td>ECT fuel / ignition correction</td><td>0x622E / 0x6A96 (post-start 0x630B)</td><td><code>ECTFuelCorrect</code>, <code>ECTIgnCorrect</code>, <code>PostFuel</code></td></tr>
+<tr><td>IAT fuel / ignition correction</td><td>0x62A2 / 0x6AB6</td><td><code>IATFuelCorrect</code>, <code>IATCorrect</code></td></tr>
+<tr><td>Cranking fuel (+ rpm, MAP comp.)</td><td>0x6518 (+0x6533, 0x6537)</td><td><code>CrankFuel*</code></td></tr>
+<tr><td>Dwell: rpm axis, base, battery</td><td>0x6A7A, 0x6A56, 0x6A66</td><td><code>DwellBase*</code>, <code>DwellBattery</code></td></tr>
+<tr><td>Tip-in fuel (initial / normal)</td><td>0x646C / 0x645A</td><td><code>Tipintempoffset*</code></td></tr>
+<tr><td>Tip-in retard: retard, enrich, gear, rpm, TPS</td><td>0x6B7D, 0x6B77, 0x6BA7, 0x6B6A, 0x6B5C</td><td><code>Tipin*</code></td></tr>
+<tr><td>Idle target by coolant</td><td>0x6738 (2 rows × 7 columns of ECT byte + word)</td><td><code>IdleVsECT</code></td></tr>
+<tr><td>Ignition-controlled idle (low / high)</td><td>0x6AFC / 0x6AEC</td><td><code>IgnControl</code>, <code>HiIdleIgnControl</code></td></tr>
+<tr><td>Overrun fuel-cut resume</td><td>0x653B / 0x6549</td><td><code>Overrun_Resume_*</code></td></tr>
+<tr><td>Cylinder trims</td><td>ign 0x6426, fuel 0x61FC, 0x6134</td><td><code>CylinderIGNCorrect</code></td></tr>
+<tr><td>Gear corrections (+ ratio table)</td><td>0x6128, 0x612E, 0x6127, 0x5FC8 (0x664F)</td><td><code>GearCorrect*</code>, <code>GearCustom</code></td></tr>
+<tr><td>Battery dead-time table</td><td>0x6442 + 3 × i, i = 0..6</td><td><code>InjectorIndex</code></td></tr></table>
+
+<h3>Calibration block: the settings</h3>
+<table><tr><th>Setting</th><th>Address</th><th>Stock</th><th>Encoding</th></tr>
+<tr><td>VTEC enable</td><td>0x61F2</td><td>0xFF</td><td>flag</td></tr>
+<tr><td>VTEC min load / ECT / speed</td><td>0x6121 / 0x6120 / 0x6122</td><td>0x17 / 0x44 / 10</td><td>MAP byte / ECT byte / km/h</td></tr>
+<tr><td>VTEC engage points</td><td>0x6657 + 0..3</td><td>52 DB 37 D8</td><td>TPS hi (% + 8), rpm hi, TPS lo, rpm lo (rpm byte)</td></tr>
+<tr><td>VTEC disengage delay</td><td>0x611D</td><td>8</td><td>rpm-byte difference</td></tr>
+<tr><td>Disable VTEC speed / temp / error / pressure checks</td><td>0x6209 / 0x611F / 0x611E / 0x6123, 0x6124</td><td>0xFF</td><td>0xFF = check <i>off</i></td></tr>
+<tr><td>Target idle</td><td>0x6117</td><td>0x089D</td><td>period word (850 rpm)</td></tr>
+<tr><td>Rev limit ignition cut / fuel cut</td><td>0x6125 / 0x6126</td><td>0 / 0</td><td>flag (fuel cut: 0 = on)</td></tr>
+<tr><td>Rev limit set / reset words</td><td>0x6591 + 0x0, 0x6, 0xC, 0x12</td><td></td><td>period words</td></tr>
+<tr><td>Fuel cut below MAP / TPS</td><td>0x61F6 / 0x61F7</td><td>0x25 / 0x24</td><td>bytes</td></tr>
+<tr><td>Fuel cut above rpm / resume</td><td>0x5F4D / 0x5FCD</td><td>0xFF / 0x73</td><td>rpm byte</td></tr>
+<tr><td>Fan: enable, above ECT, below speed</td><td>0x616D, 0x616E, 0x61EB</td><td>0xFF, 0x1F, 0x23</td><td>flag, ECT byte, km/h</td></tr>
+<tr><td>A/C cut above rpm / TPS / speed</td><td>0x613B / 0x613D / 0x61EC</td><td>0x177 / 0x9F / 140</td><td>period word / TPS byte / km/h</td></tr>
+<tr><td>Final injector multiplier</td><td>0x6101</td><td>0x8000</td><td>Q15 (<code>INJ_MULT</code>)</td></tr>
+<tr><td>Cranking / post-start trim</td><td>0x6103 / 0x6105</td><td>0x8000</td><td>Q15</td></tr>
+<tr><td>Tip-in trim</td><td>0x6109</td><td>0x7999</td><td>Q15 (0.95)</td></tr>
+<tr><td>Overall fuel trim</td><td>0x610B</td><td>0x8000</td><td>Q15 (<code>OverallFT</code>)</td></tr>
+<tr><td>Injector offset (dead time)</td><td>0x610D</td><td>0</td><td>word, BMTune shows /8</td></tr>
+<tr><td>Injector phase (4 values)</td><td>0x6216 + 0, 1, 3, 4</td><td>06 08 0A 0B</td><td><code>570 − byte × 15</code> degrees</td></tr>
+<tr><td>Stock injector size (bookkeeping only)</td><td>0x628E</td><td>0x00F0</td><td>cc/min</td></tr>
+<tr><td>Closed loop O2 enable</td><td>0x6111</td><td>0xFF</td><td>flag</td></tr></table>
+<p>Performance features are present but switched off in the stock calibration: launch control, full-throttle shift, burnout control, popcorn, boost control (EBC), three general-purpose outputs, flex fuel, knock and lean protection, IAB.</p>
+
+<h3>Calibration items by name</h3>
+<p>Every named item of the calibration (address, size in bytes). Those below <code>5F14</code> are tables kept inside the code.</p>
+<div class="dt" data-var="HTS_CAL" data-cols="Address,Bytes,Name" data-mono="2"></div>
+
+<h3>Code index</h3>
+<p>Every label of the P28 image below the calibration block. The names are the reverse-engineered ones; the P13 image has the same names at shifted addresses.</p>
+<div class="dt" data-var="HTS_CODE" data-cols="Address,Label" data-mono="1" data-limit="60"></div>
+
+<h2>RAM</h2>
+<h3>Layout</h3>
+<table><tr><th>Range</th><th>What</th></tr>
+<tr><td><code>0000..007F</code></td><td>SFRs (ports, timers, A/D, serial, PWM)</td></tr>
+<tr><td><code>0080..00BF</code></td><td>Pointing registers X1, X2, DP, USP × 8 sets (live set chosen by PSW.SCB)</td></tr>
+<tr><td><code>0098..00FF</code></td><td>Fast state in page 0 (idle duty, tooth counters, DTC pending bits, MAP, rpm period, TPS, IAT, ECT, speed)</td></tr>
+<tr><td><code>0100..01FF</code></td><td>Engine-cycle state: injector chain, fuel and its corrections, rev-limit words, map axis positions</td></tr>
+<tr><td><code>0200..02FF</code></td><td>Flags and the ignition sum, idle PI terms, fault flags, engine state</td></tr>
+<tr><td><code>0300..03FF</code></td><td>Learned values, freeze frame, spark channels, injector pulses, A/D copies</td></tr>
+<tr><td><code>0400..047F</code></td><td>HTS features: modes, GIO overrides, limiter, ignition-cut delay, flex fuel</td></tr></table>
+<p>HTS addresses almost all RAM by number (<code>off(0x217)</code>, <code>0x180[X2]</code>). All eight pointing-register sets are in use and about 300 bytes look free in small gaps. The stack reached 0x45E in measurements, leaving 33 bytes. Two user-stack bases are used, <code>0x180</code> and <code>0x280</code>, with short absolute operands relative to them.</p>
+
+<h3>Register banks</h3>
+<p><code>rN</code> / <code>erN</code> are RAM too. Bank base = ((LRB &gt;&gt; 5) &lt;&lt; 8) | ((LRB &amp; 0x1F) &lt;&lt; 3).</p>
+<table><tr><th>LRB</th><th>Base</th><th>Used by</th></tr>
+<tr><td>0x10</td><td>0x080</td><td>boot (<code>int_start</code>, <code>int_break</code>)</td></tr><tr><td>0x13</td><td>0x098</td><td>timer 1 match</td></tr>
+<tr><td>0x14 / 0x15</td><td>0x0A0 / 0x0A8</td><td>timer 2 capture (CKP tooth), two halves</td></tr><tr><td>0x20</td><td>0x100</td><td>main loop, part</td></tr>
+<tr><td>0x21</td><td>0x108</td><td>crank sync</td></tr><tr><td>0x22</td><td>0x110</td><td>timer 0 match (injectors), most of the main loop</td></tr>
+<tr><td>0x40</td><td>0x200</td><td>RAM clear, serial</td></tr><tr><td>0x41</td><td>0x208</td><td>NMI, boot</td></tr>
+<tr><td>0x7E</td><td>0x3F0</td><td>self test, serial handlers</td></tr><tr><td>0x81</td><td>0x408</td><td>timer 2 capture, ignition</td></tr></table>
+
+<h3>Named variables</h3>
+<p>The variables whose meaning has been pinned down (the rest are known only by address). A value like <code>ect</code> is the raw A/D byte: larger = colder.</p>
+<div class="dt" data-var="HTS_RAM.vars" data-cols="Address,Type,Name,What it is" data-mono="2" data-limit="60"></div>
+<h3>Named bits</h3>
+<div class="dt" data-var="HTS_RAM.bits" data-cols="Address.bit,Define,Meaning" data-limit="30"></div>
+
+<h3>Which RAM the datalog reads</h3>
+<table><tr><th>Datalog byte</th><th>Field</th><th>RAM</th></tr>
+<tr><td>0..5</td><td>ECT, IAT, O2, BARO, MAP, TPS</td><td>0D9, 3CC, 3CA, 0BC, 0BB, 3A4</td></tr>
+<tr><td>6, 7</td><td>RPM period word</td><td>0C4</td></tr><tr><td>9..11</td><td>low-cam row, high-cam row, MAP column</td><td>1E7, 1E8, 1DF</td></tr>
+<tr><td>12..15</td><td>MIL (trouble code) bytes</td><td>11A..11D</td></tr><tr><td>16</td><td>VSS</td><td>0CC</td></tr>
+<tr><td>17, 18</td><td>injector word</td><td>19E</td></tr><tr><td>19, 20</td><td>ignition final, table</td><td>35B, 246</td></tr>
+<tr><td>24, 25</td><td>ELD, battery</td><td>3D2, 3D1</td></tr><tr><td>26</td><td>ECT fuel correction</td><td>168</td></tr>
+<tr><td>33..37</td><td>VE fuel, ECT / IAT / gear ignition, gear fuel corrections</td><td>162, 412, 252, 253, 23B</td></tr>
+<tr><td>40..42</td><td>boost base duty, duty, target</td><td>41B, 41C, 41A</td></tr>
+<tr><td>49, 50</td><td>IACV duty word</td><td>382</td></tr></table>
+<script src="../assets/data/hts-ram.js"></script><script src="../assets/data/hts-cal.js"></script><script src="../assets/data/hts-code.js"></script><script src="../assets/fw.js"></script>
+</main><script src="../assets/site.js"></script></body></html>

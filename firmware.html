@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Firmware · mhd</title><link rel="stylesheet" href="assets/style.css"></head><body><main><h1>Firmware</h1>
+<p class="lead">Two firmwares for the OKI MSM66207 Civic / Integra ECUs are broken down here, each into <b>ROM</b> (what is where in the 32 KB image) and <b>RAM</b> (what the variables are).</p>
+<div class="cards">
+ <div class="card"><h3><a href="firmware/hts.html">Honda Tuning Suite 1.15</a></h3><p>The stock P28 code with a calibration block that tuning software edits byte by byte. ROM layout, calibration map, code index, RAM map, register banks.</p></div>
+ <div class="card"><h3><a href="firmware/crome.html">Crome Gold</a></h3><p>Crome-family ROM built on the same code ancestry as HTS, with a different calibration layout. ROM map, switch bytes, tables, labelled routines, RAM.</p></div>
+</div>
+<h2>How the two relate</h2>
+<table>
+<tr><th></th><th>HTS 1.15</th><th>Crome Gold</th></tr>
+<tr><td>Processor / size</td><td>MSM66207 / MSM66911, 32 KB</td><td>MSM66207, 32 KB</td></tr>
+<tr><td>Calibration block</td><td><code>0x5F14..0x7FFF</code>: hundreds of named settings and tables at fixed addresses</td><td>a row of switch bytes at <code>0x6000..0x601B</code>, then tables; the HTS parameter list does not apply</td></tr>
+<tr><td>Main maps</td><td>24 MAP columns × 20 rpm rows, rows 24 bytes apart</td><td>same shape, but starting <code>0x13</code> bytes lower</td></tr>
+<tr><td>Helper vectors</td><td>VCAL 0..2 interpolation, 3 scheduler, 4..7 saturating add / negate</td><td>VCAL 0..3 interpolation helpers, 4 scheduler, 5..6 saturating add, 7 negate</td></tr>
+<tr><td>Datalog</td><td>HTS protocol, 52-byte frame</td><td>QD3 protocol, 41-byte packet</td></tr>
+<tr><td>Tuning tool</td><td>BMTune edits bytes in place (address = file offset)</td><td>Crome ROM editor</td></tr></table>
+<div class="note">The encodings (rpm byte, rpm period word, ignition quarter degrees, MAP scaling) are shared. See <a href="formulas.html">Formulas</a>.</div>
+<h2>Recognising a ROM</h2>
+<ul><li><b>HTS version</b>: ASCII digits at <code>0x7FEF</code>, <code>0x7FF0</code>, <code>0x7FF1</code> ("1","1","5" = 1.15). A BMT marker sits at <code>0x7FF5..0x7FF7</code>.</li>
+<li><b>Crome</b>: bytes <code>62 4E C0 4E 9C 4E AE 4E</code> at <code>0x0028</code> (the interpolation helper vectors) and <code>43 00 60 F3</code> at <code>0x0038</code>.</li></ul>
+</main><script src="assets/site.js"></script></body></html>

@@ -1,0 +1,402 @@
+{
+ "p06": [
+  {
+   "src": "assets/img/ecu/p06-1.jpg",
+   "cap": "Board, top view"
+  }
+ ],
+ "p07": [
+  {
+   "src": "assets/img/ecu/p07-1.jpg",
+   "cap": "Board, top view"
+  },
+  {
+   "src": "assets/img/ecu/p07-2.jpg",
+   "cap": "Six-wire O2 variant"
+  }
+ ],
+ "p08": [
+  {
+   "src": "assets/img/ecu/p08-1.jpg",
+   "cap": "JDM P08, top view"
+  },
+  {
+   "src": "assets/img/ecu/p08-2.jpg",
+   "cap": "Board, 1992"
+  }
+ ],
+ "p28": [
+  {
+   "src": "assets/img/ecu/p28-1.jpg",
+   "cap": "Automatic version, top and bottom"
+  },
+  {
+   "src": "assets/img/ecu/p28-2.jpg",
+   "cap": "Manual ECU (a modified one, scan from Erick's Racing)"
+  },
+  {
+   "src": "assets/img/ecu/p28-3.jpg",
+   "cap": "Automatic version, back"
+  }
+ ],
+ "p30": [
+  {
+   "src": "assets/img/ecu/p30-1.jpg",
+   "cap": "Board, top view"
+  },
+  {
+   "src": "assets/img/ecu/p30-2.jpg",
+   "cap": "USDM and JDM cases"
+  }
+ ],
+ "p54": [
+  {
+   "src": "assets/img/ecu/p54-1.jpg",
+   "cap": "Board, 1992"
+  }
+ ],
+ "p61": [
+  {
+   "src": "assets/img/ecu/p61-1.jpg",
+   "cap": "Knock board"
+  }
+ ],
+ "p71": [
+  {
+   "src": "assets/img/ecu/p71-1.jpg",
+   "cap": "Manual version"
+  },
+  {
+   "src": "assets/img/ecu/p71-2.jpg",
+   "cap": "Automatic version"
+  }
+ ],
+ "p72": [
+  {
+   "src": "assets/img/ecu/p72-1.jpg",
+   "cap": "Board, top view"
+  }
+ ],
+ "p75": [
+  {
+   "src": "assets/img/ecu/p75-1.jpg",
+   "cap": "Board, top view (also shown for P74)"
+  }
+ ],
+ "p74": [
+  {
+   "src": "assets/img/ecu/p74-1.jpg",
+   "cap": "Board of the sister ECU P75"
+  }
+ ],
+ "p91": [
+  {
+   "src": "assets/img/ecu/p91-1.jpg",
+   "cap": "Board, top view"
+  },
+  {
+   "src": "assets/img/ecu/p91-2.jpg",
+   "cap": "How to identify the P91"
+  }
+ ],
+ "pr3": [
+  {
+   "src": "assets/img/ecu/pr3-1.jpg",
+   "cap": "JDM board"
+  },
+  {
+   "src": "assets/img/ecu/pr3-2.jpg",
+   "cap": "Case"
+  }
+ ],
+ "p0a": [
+  {
+   "src": "assets/img/ecu/p0a-1.jpg",
+   "cap": "Board, top view"
+  }
+ ],
+ "p12": [
+  {
+   "src": "assets/img/ecu/p12-1.jpg",
+   "cap": "Board, P12-A00"
+  }
+ ],
+ "p13": [
+  {
+   "src": "assets/img/ecu/p13-1.jpg",
+   "cap": "Board, top view"
+  },
+  {
+   "src": "assets/img/ecu/p13-2.jpg",
+   "cap": "Board detail"
+  },
+  {
+   "src": "assets/img/ecu/p13-3.jpg",
+   "cap": "EPROM location"
+  }
+ ],
+ "p14": [
+  {
+   "src": "assets/img/ecu/p14-1.jpg",
+   "cap": "Board, top view"
+  },
+  {
+   "src": "assets/img/ecu/p14-2.jpg",
+   "cap": "Board with 4WS card"
+  }
+ ],
+ "p39": [
+  {
+   "src": "assets/img/ecu/p39-1.jpg",
+   "cap": "Board with chip adapter"
+  },
+  {
+   "src": "assets/img/ecu/p39-2.jpg",
+   "cap": "Board, top view"
+  }
+ ],
+ "pt3": [
+  {
+   "src": "assets/img/ecu/pt3-1.jpg",
+   "cap": "Board, top view"
+  }
+ ],
+ "pt5": [
+  {
+   "src": "assets/img/ecu/pt5-1.jpg",
+   "cap": "Board, PT5-X01 (F20A7)"
+  }
+ ],
+ "p04": [
+  {
+   "src": "assets/img/ecu/p04-p04-g00.jpg",
+   "cap": "Euro 92-95 EG civic(info - Semnos) (pic - noize)"
+  },
+  {
+   "src": "assets/img/ecu/p04-p04-1.jpg",
+   "cap": "P04 picture - thanks arm"
+  },
+  {
+   "src": "assets/img/ecu/p04-p04-2.jpg",
+   "cap": "P04 picture - thanks arm"
+  },
+  {
+   "src": "assets/img/ecu/p04-dsc01612-resize.jpg",
+   "cap": "Chipped P04-G01"
+  },
+  {
+   "src": "assets/img/ecu/p04-dsc01611-resize.jpg",
+   "cap": "Chipped P04-G01close view"
+  }
+ ],
+ "pe7": [
+  {
+   "src": "assets/img/ecu/pe7-pe7-741-solder.jpg",
+   "cap": "Scan of bottom (solder) side"
+  },
+  {
+   "src": "assets/img/ecu/pe7-pe7-741-component.jpg",
+   "cap": "Scan of top (component) side"
+  }
+ ],
+ "pg7": [
+  {
+   "src": "assets/img/ecu/pg7-pg7manual.jpg",
+   "cap": "88-89 Electronic Advance PG7 Manual Transmiission"
+  },
+  {
+   "src": "assets/img/ecu/pg7-tjspg7.jpg",
+   "cap": "A better picture of the same ECU (88-89 PG7 MT)"
+  }
+ ],
+ "ph3": [
+  {
+   "src": "assets/img/ecu/ph3-ph3-0732.jpg",
+   "cap": "88-89 Accord B20A PH3 ECU"
+  },
+  {
+   "src": "assets/img/ecu/ph3-ph3-043.jpg",
+   "cap": "86-87 Accord B20A PH3 ECU"
+  },
+  {
+   "src": "assets/img/ecu/ph3-ph3-0632-manual-options.jpg",
+   "cap": "PH3-0632 Manual ECU (Options Close-up)"
+  },
+  {
+   "src": "assets/img/ecu/ph3-ph3-0632-manual.jpg",
+   "cap": "PH3-0632 Accord ecu (Manual)"
+  },
+  {
+   "src": "assets/img/ecu/ph3-ph3-0732-auto-options.jpg",
+   "cap": "PH3-0732 Auto ECU (Options Close-up)"
+  },
+  {
+   "src": "assets/img/ecu/ph3-ph3-0732-auto.jpg",
+   "cap": "PH3-0732 Auto ECU"
+  },
+  {
+   "src": "assets/img/ecu/ph3-br8-ph3.jpg",
+   "cap": "BR8 Jumper that seem to cancel O2 sensor B input"
+  }
+ ],
+ "pj0": [
+  {
+   "src": "assets/img/ecu/pj0-pj0-a03.jpg",
+   "cap": "Canadian 89 Accord ECU. Made by Matsushita"
+  },
+  {
+   "src": "assets/img/ecu/pj0-pj0-604-2.jpg",
+   "cap": "EDM A20A4 no EGR and no O2 sensor from an 89 EX-i"
+  },
+  {
+   "src": "assets/img/ecu/pj0-pj0-l022.jpg",
+   "cap": "California Emissions PJ0 ECU. OKI based"
+  },
+  {
+   "src": "assets/img/ecu/pj0-pj0-666-front.jpg",
+   "cap": "USDM 86-87 Prelude SI PJ0 ECU"
+  }
+ ],
+ "pj1": [
+  {
+   "src": "assets/img/ecu/pj1-pj1-752-component.jpg",
+   "cap": "PJ1 Component (top) side scan"
+  },
+  {
+   "src": "assets/img/ecu/pj1-pj1-752-solder.jpg",
+   "cap": "PJ1 Solder (bottom) side scan"
+  }
+ ],
+ "pk2": [
+  {
+   "src": "assets/img/ecu/pk2-pk2.jpg",
+   "cap": "pk-2 ecu photo."
+  },
+  {
+   "src": "assets/img/ecu/pk2-pk2-6640-manual.jpg",
+   "cap": "Canadian PK2 ECU"
+  },
+  {
+   "src": "assets/img/ecu/pk2-pk2-6640-manual-options.jpg",
+   "cap": "PK2-6640 Options Close-up"
+  },
+  {
+   "src": "assets/img/ecu/pk2-br8-pk2.jpg",
+   "cap": "BR8 Jumper that seems to control O2 Sensor B input"
+  }
+ ],
+ "pl2": [
+  {
+   "src": "assets/img/ecu/pl2-pl2insidebottom.jpg",
+   "cap": "PL2 ECU scan from Simon Stirley"
+  },
+  {
+   "src": "assets/img/ecu/pl2-pl2insidetop.jpg",
+   "cap": "PL2 Scan from Simon Stirley"
+  },
+  {
+   "src": "assets/img/ecu/pl2-pl2mlbottom.jpg",
+   "cap": "PL2 solder side scan from Mark Lamond"
+  },
+  {
+   "src": "assets/img/ecu/pl2-pl2mltop.jpg",
+   "cap": "PL2 Top side scan from Mark Lamond"
+  }
+ ],
+ "pm5": [
+  {
+   "src": "assets/img/ecu/pm5-pm5dxtj.jpg",
+   "cap": "PM5 dx ECU, thanks TJ"
+  },
+  {
+   "src": "assets/img/ecu/pm5-pm5-230.jpg",
+   "cap": "closeup of ROM area on 90-91 PM5"
+  },
+  {
+   "src": "assets/img/ecu/pm5-pm5-230-rom.jpg",
+   "cap": "one more 90-91 PM5  ( chips readable)"
+  },
+  {
+   "src": "assets/img/ecu/pm5-dsc00474.jpg",
+   "cap": "90-91 PM5 (image is great for comparing P04 & PM5)"
+  }
+ ],
+ "pm6": [
+  {
+   "src": "assets/img/ecu/pm6-pm6back.jpg",
+   "cap": "Turbo EF9's scan of the top of a PM6 ECU"
+  },
+  {
+   "src": "assets/img/ecu/pm6-pm6top.jpg",
+   "cap": "Turbo EF9's scan of the top of a PM6 ECU"
+  }
+ ],
+ "pm7": [
+  {
+   "src": "assets/img/ecu/pm7-zc-experimental-ecu.jpg",
+   "cap": "Scan of a experimental PM7 ECU."
+  },
+  {
+   "src": "assets/img/ecu/pm7-pm7-e020-solder.jpg",
+   "cap": "Euro PM7-E020 Solder side scan from Mark Lamond"
+  },
+  {
+   "src": "assets/img/ecu/pm7-pm7-e020-component.jpg",
+   "cap": "Euro PM7-E020 Component side scan from Mark Lamond"
+  },
+  {
+   "src": "assets/img/ecu/pm7-pm7-0330-component.jpg",
+   "cap": "PM7-0330 component side from Mark Lamond"
+  }
+ ],
+ "pm9": [
+  {
+   "src": "assets/img/ecu/pm9-pm9top.jpg",
+   "cap": "PM9 top view"
+  },
+  {
+   "src": "assets/img/ecu/pm9-pm9bottom.jpg",
+   "cap": "PM9 bottom view"
+  }
+ ],
+ "pp5": [
+  {
+   "src": "assets/img/ecu/pp5-pp5-e01-zdyne-component.jpg",
+   "cap": "Mark Lamond's PP5 ECU top-side scan - Zdyne SECU"
+  },
+  {
+   "src": "assets/img/ecu/pp5-pp5-e01zdyne-solder.jpg",
+   "cap": "Mark Lamond's PP5 bottom scan - Zdyne SECU"
+  },
+  {
+   "src": "assets/img/ecu/pp5-img-1436.jpg",
+   "cap": "PP5-G01"
+  },
+  {
+   "src": "assets/img/ecu/pp5-pp5-g01.jpg",
+   "cap": "PP5-G01"
+  }
+ ],
+ "pr5": [
+  {
+   "src": "assets/img/ecu/pr5-pr5auto.jpg",
+   "cap": "eraser@d16a's scan of an automatic PR5"
+  }
+ ],
+ "ps9": [
+  {
+   "src": "assets/img/ecu/ps9-ps9auto.jpg",
+   "cap": "eraser@d16a's scan of a USDM PS9 auto"
+  }
+ ],
+ "xe5": [
+  {
+   "src": "assets/img/ecu/xe5-xe5ecu.jpg",
+   "cap": "Nico's picture of the cover of a XE5"
+  },
+  {
+   "src": "assets/img/ecu/xe5-xe5inside.jpg",
+   "cap": "Nico's picture of the insides of a XE5"
+  }
+ ]
+}

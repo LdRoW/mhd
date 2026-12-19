@@ -1,0 +1,2335 @@
+[
+{
+"file": "203stock.bin",
+"size": 32768,
+"sha1": "dd3cf5ed213e35eb68b93653dfe1a87fe5f1c7c8",
+"ff": 0.096,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": {
+"obd": "OBD1",
+"id": "203",
+"market": "JDM",
+"ecu": "P30-?",
+"car": "Civic B16A DOHC Vtec",
+"notes": "common dev rom"
+},
+"att": {
+"size": 32768,
+"date": "05 May 2005 - 03:33",
+"who": "R-editor",
+"comment": "Common ROM for development"
+}
+},
+{
+"file": "215stock.bin",
+"size": 32768,
+"sha1": "7a4ca97ed111c450b58703b6e566b13aeb1bbb4d",
+"ff": 0.068,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": null,
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:17",
+"who": "blundar",
+"comment": "thanks"
+}
+},
+{
+"file": "243stock.bin",
+"size": 32768,
+"sha1": "b1e98fbf3407f5079ea72391b2116474087ad433",
+"ff": 0.048,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": null,
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:19",
+"who": "blundar",
+"comment": "thanks"
+}
+},
+{
+"file": "245stock.bin",
+"size": 32768,
+"sha1": "0150797d8ab9699068523e2ebcb6d29c897c4fbe",
+"ff": 0.049,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "245",
+"market": "JDM",
+"ecu": "P30-010",
+"car": "Civic B16A DOHC Vtec",
+"notes": "(square ECU) Not ready for a chip. You need to get the small Resistors and the small 74HC373 (good luck finding one)"
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:20",
+"who": "blundar",
+"comment": "thanks"
+}
+},
+{
+"file": "248stock.bin",
+"size": 32768,
+"sha1": "4970e94ab9602d1fb628b3368cc6bdb9e834bbff",
+"ff": 0.067,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "248",
+"market": "USDM",
+"ecu": "P05-L01",
+"car": "Civic CX D15B7 SOHC",
+"notes": "1 wire o2"
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:20",
+"who": "blundar",
+"comment": "thanks"
+}
+},
+{
+"file": "249stock.bin",
+"size": 32768,
+"sha1": "bb329aba13e4bb2eae1052c7ae15bbf746ea5223",
+"ff": 0.061,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "249",
+"market": "USDM",
+"ecu": "P05",
+"car": "Civic D16B7 SOHC",
+"notes": "1wire o2"
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:20",
+"who": "blundar",
+"comment": "thanks"
+}
+},
+{
+"file": "251stock.bin",
+"size": 32768,
+"sha1": "ec1cc07697707d5a2b1aa46d68a6039b02a792f3",
+"ff": 0.059,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "251",
+"market": "USDM",
+"ecu": "P28-A51/L51",
+"car": "92-95 Civic EX D16Z6 SOHC Vtec",
+"notes": "auto"
+},
+"att": {
+"size": 32768,
+"date": "19 Feb 2004 - 19:36",
+"who": "blundar",
+"comment": "unnknown origin"
+}
+},
+{
+"file": "269stock.bin",
+"size": 32768,
+"sha1": "e0813e091ed16c06e5c027804d07e276b5bbec11",
+"ff": 0.172,
+"head": "7e2385236d233c00ee0118026723bf03",
+"row": {
+"obd": "OBD1",
+"id": "269",
+"market": "JDM",
+"ecu": "P72-?",
+"car": "Integra B18C4 DOHC Vtec",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:21",
+"who": "blundar",
+"comment": "thanks"
+}
+},
+{
+"file": "273stock.bin",
+"size": 32768,
+"sha1": "bd5b347a35879f07d1817e319c85f0cdff6a2f4a",
+"ff": 0.183,
+"head": "7e2385236d233c00ee0118026723bf03",
+"row": {
+"obd": "OBD1",
+"id": "273",
+"market": "USDM",
+"ecu": "P72-?",
+"car": "Integra B18C1-3 DOHC Vtec",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "19 Feb 2004 - 19:36",
+"who": "blundar",
+"comment": "unknown origins"
+}
+},
+{
+"file": "274stock.bin",
+"size": 32768,
+"sha1": "59800b202aeac0b07e03afc649cd76d178dff1cf",
+"ff": 0.172,
+"head": "7e2385236d233c00ee0118026723bf03",
+"row": {
+"obd": "OBD1",
+"id": "274",
+"market": "USDM",
+"ecu": "P75-?",
+"car": "Integra B18B LS DOHC",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:22",
+"who": "blundar",
+"comment": "thanks"
+}
+},
+{
+"file": "303stock.bin",
+"size": 32768,
+"sha1": "b3df9710c08efa8bca820dc4ff5f3255f77fbbd2",
+"ff": 0.06,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "303",
+"market": "USDM",
+"ecu": "P07",
+"car": "Civic VX D15Z1 SOHC Vtec",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:23",
+"who": "blundar",
+"comment": "thanks"
+}
+},
+{
+"file": "304stock.bin",
+"size": 32768,
+"sha1": "fb3ac84d7a211a12be3dd26d6fa1a7135a05d4b7",
+"ff": 0.049,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "304",
+"market": "USDM",
+"ecu": "P28-A01",
+"car": "92-95 Civic EX D16Z SOHC Vtec",
+"notes": "manual"
+},
+"att": {
+"size": 32768,
+"date": "19 Feb 2004 - 19:35",
+"who": "blundar",
+"comment": "unknown origin"
+}
+},
+{
+"file": "305stock.bin",
+"size": 32768,
+"sha1": "a0ce725e46fb957adc3673665c9a32245844652b",
+"ff": 0.039,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "305",
+"market": "USDM",
+"ecu": "P30-A02",
+"car": "Civic/Delsol B16A DOHC Vtec",
+"notes": "Manual"
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:23",
+"who": "blundar",
+"comment": "thanks"
+}
+},
+{
+"file": "317P28-G02-317.bin",
+"size": 32768,
+"sha1": "aa7c47044b000a3764f3fd1406e01831dc76a1f8",
+"ff": 0.049,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "317",
+"market": "EDM",
+"ecu": "P28-G02",
+"car": "Delsol D16Z6 SOHC Vtec",
+"notes": "'94"
+},
+"att": {
+"size": 32768,
+"date": "09 Apr 2005 - 01:19",
+"who": "blundar",
+"comment": "From EDM P28-G02 (317 mask) thanks James"
+}
+},
+{
+"file": "318stock.bin",
+"size": 32768,
+"sha1": "e87439b5aafa0952006dcd7851228663cf42de81",
+"ff": 0.038,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "318",
+"market": "JDM/Export",
+"ecu": "P30G-?",
+"car": "Civic B16A DOHC Vtec",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:29",
+"who": "blundar",
+"comment": "thanks"
+}
+},
+{
+"file": "327stock.bin",
+"size": 32768,
+"sha1": "e89f6bb3131dcec6582603369b1e9f9297e30b79",
+"ff": 0.06,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "327",
+"market": "US/JDM",
+"ecu": "P28-?",
+"car": "Civic D16Z SOHC Vtec",
+"notes": "auto w/datalogging"
+},
+"att": {
+"size": 32768,
+"date": "19 Feb 2004 - 19:20",
+"who": "blundar",
+"comment": "unknown origin"
+}
+},
+{
+"file": "332stock.bin",
+"size": 32768,
+"sha1": "1844ebeaa2dcdf7a3616f8487bfade3494ebd79c",
+"ff": 0.172,
+"head": "7e2385236d233c00ee0118026723bf03",
+"row": {
+"obd": "OBD1",
+"id": "332",
+"market": "USDM",
+"ecu": "P75-?",
+"car": "Integra B18B GS DOHC",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:45",
+"who": "blundar",
+"comment": "thanks"
+}
+},
+{
+"file": "37820-P13-Q00.bin",
+"size": 32768,
+"sha1": "dc0b0814342b82371828acc62bdd7615a1eaaac4",
+"ff": 0.221,
+"head": "83078d0748075c07b201eb0142078101",
+"row": null,
+"att": {
+"size": 32768,
+"date": "19 Sep 2004 - 10:47",
+"who": "b16a2",
+"comment": "OZDM 94 Prelude VTi-r H22A1 4WS"
+}
+},
+{
+"file": "37820-P28-L50.bin",
+"size": 32768,
+"sha1": "4c07323263514c8880516a3b91c92e842ed26f93",
+"ff": 0.106,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": {
+"obd": "OBD1",
+"id": "?",
+"market": "USDM",
+"ecu": "P28-L50",
+"car": "92-95 Civic D16Z6 SOHC Vtec",
+"notes": "AT, 66207, 02D01720-1500, California, actually P30 code (!)"
+},
+"att": {
+"size": 32768,
+"date": "28 Feb 2004 - 22:21",
+"who": "tungsten2k",
+"comment": "Factory external ROM, no MCU number"
+}
+},
+{
+"file": "Civ328ex.bin",
+"size": 49152,
+"sha1": "6dcbc03b7a403804235b2575a44e015b62e1658f",
+"ff": 0.017,
+"head": "be00e51ad61adb1a6a00c7000f0be01a",
+"row": {
+"obd": "OBD2 A",
+"id": "328",
+"market": "Canada",
+"ecu": "P2P-A31",
+"car": "Civic EX 96-98",
+"notes": "66507, L5000-01, PA, no immo"
+},
+"att": {
+"size": 49152,
+"date": "27 Feb 2006 - 09:46",
+"who": "maskata",
+"comment": "Dumped by AMGTortoise"
+}
+},
+{
+"file": "Civ409ex.bin",
+"size": 49152,
+"sha1": "8cd487a478777616f8ee66b8d47a0ecd73a8ee7e",
+"ff": 0.016,
+"head": "b600e41ad51ada1a6a00bf00ef0adf1a",
+"row": {
+"obd": "OBD2 A",
+"id": "409",
+"market": "USDM?",
+"ecu": "???",
+"car": "???",
+"notes": "???"
+},
+"att": {
+"size": 49152,
+"date": "19 Feb 2004 - 18:43",
+"who": "blundar",
+"comment": "Dumped by AMGTortoise"
+}
+},
+{
+"file": "Civ471hx.bin",
+"size": 49152,
+"sha1": "c90a64deb11cbf304639e0983632686bb890fc82",
+"ff": 0.128,
+"head": "b600be1aaf1ab41af2a10b01eb0ab91a",
+"row": {
+"obd": "OBD2?",
+"id": "471",
+"market": "USDM?",
+"ecu": "???",
+"car": "Civic HX?",
+"notes": "?"
+},
+"att": {
+"size": 49152,
+"date": "19 Feb 2004 - 18:57",
+"who": "blundar",
+"comment": "Dumped by AMGTortoise"
+}
+},
+{
+"file": "ED9-721.org",
+"size": 16384,
+"sha1": "f8354a688002264863faf844dfcb79c1054c3ff7",
+"ff": 0.019,
+"head": "012f00c0e0c083c082615ac0e0c0d0c0",
+"row": {
+"obd": "OBD0",
+"id": "721",
+"market": "EDM",
+"ecu": "Pm7-000",
+"car": "CRX 89",
+"notes": ""
+},
+"att": {
+"size": 16384,
+"date": "03 Aug 2004 - 10:00",
+"who": "zeka1",
+"comment": "CRX ED9 D16A8 1,6-16V EDM(89) OBD0 Maskrom 721"
+}
+},
+{
+"file": "ED9-79.org",
+"size": 32768,
+"sha1": "47850a2c53e6d4886c5f6c7b037a29f853df1df0",
+"ff": 0.501,
+"head": "012f00c0e0c083c082615ac0e0c0d0c0",
+"row": {
+"obd": "OBD0",
+"id": "79",
+"market": "EDM",
+"ecu": "Pm7-000",
+"car": "CRX 90-91",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "03 Aug 2004 - 09:47",
+"who": "zeka1",
+"comment": "CRX ED9 D16A8 1,6-16V EDM(90-91) OBD0 Maskrom 79"
+}
+},
+{
+"file": "Int338gr.bin",
+"size": 49152,
+"sha1": "3397ed07f82e1d8efef4045e6d840c2c09cb3f4f",
+"ff": 0.027,
+"head": "be00e51ad61adb1a6a00c7000f0be01a",
+"row": {
+"obd": "OBD2 A",
+"id": "338",
+"market": "USDM",
+"ecu": "P72-???",
+"car": "Integra B18C1",
+"notes": "MT, 66507, ???"
+},
+"att": {
+"size": 49152,
+"date": "19 Feb 2004 - 18:58",
+"who": "blundar",
+"comment": "Dumped by AMGTortoise"
+}
+},
+{
+"file": "Int340ls.bin",
+"size": 49152,
+"sha1": "5b82825b82688c638affa42915bda5fbef452ad7",
+"ff": 0.031,
+"head": "be00e51ad61adb1a6a00c7000f0be01a",
+"row": {
+"obd": "OBD2 A",
+"id": "340",
+"market": "USDM",
+"ecu": "P75-???",
+"car": "Integra B18B ?",
+"notes": "???"
+},
+"att": {
+"size": 49152,
+"date": "19 Feb 2004 - 18:59",
+"who": "blundar",
+"comment": "Dumped by AMGTortoise"
+}
+},
+{
+"file": "Int359tr.bin",
+"size": 49152,
+"sha1": "e99e63eac0212f0584bd8427b8f6e8e8aa69ca4e",
+"ff": 0.026,
+"head": "be00e51ad61adb1a6a00c7000f0be01a",
+"row": {
+"obd": "OBD2 A",
+"id": "359",
+"market": "JDM",
+"ecu": "P73-003",
+"car": "ITR B18C5",
+"notes": "MT, 66507, no immo, no PA, knock"
+},
+"att": {
+"size": 49152,
+"date": "19 Feb 2004 - 18:59",
+"who": "blundar",
+"comment": "Dumped by AMGTortoise"
+}
+},
+{
+"file": "Int422gr.bin",
+"size": 49152,
+"sha1": "7da2d0f391033ed82a7319ac78146cdfdc77840e",
+"ff": 0.021,
+"head": "b600e41ad51ada1a6a00bf00ef0adf1a",
+"row": {
+"obd": "OBD2 A",
+"id": "422",
+"market": "USDM?",
+"ecu": "P72 ???",
+"car": "???",
+"notes": "???"
+},
+"att": {
+"size": 49152,
+"date": "19 Feb 2004 - 19:00",
+"who": "blundar",
+"comment": "Dumped by AMGTortoise"
+}
+},
+{
+"file": "Int474gr.bin",
+"size": 49152,
+"sha1": "d17d02c65dc9f791d17b05b19c2e2b4648fcfa32",
+"ff": 0.021,
+"head": "b600e41ad51ada1a761ebf00ef0adf1a",
+"row": null,
+"att": {
+"size": 49152,
+"date": "19 Feb 2004 - 19:00",
+"who": "blundar",
+"comment": "Dumped by AMGTortoise"
+}
+},
+{
+"file": "Int475ls.bin",
+"size": 49152,
+"sha1": "3cc4ed0551445bb26703efaba5588d2dc7e1eac3",
+"ff": 0.024,
+"head": "b600e41ad51ada1a761ebf00ef0adf1a",
+"row": {
+"obd": "OBD2?",
+"id": "475",
+"market": "USDM?",
+"ecu": "P75???",
+"car": "Integra LS ???",
+"notes": "???"
+},
+"att": {
+"size": 49152,
+"date": "19 Feb 2004 - 19:00",
+"who": "blundar",
+"comment": "Dumped by AMGTortoise"
+}
+},
+{
+"file": "Int497tr.bin",
+"size": 49152,
+"sha1": "6418758bb612ce683ad744bc269392de0ee1e7b8",
+"ff": 0.046,
+"head": "ba00141c051c0a1c6a00c300a10b0f1c",
+"row": {
+"obd": "OBD2?",
+"id": "497",
+"market": "USDM",
+"ecu": "P73 ???",
+"car": "USDM ITR ???",
+"notes": "???"
+},
+"att": {
+"size": 49152,
+"date": "19 Feb 2004 - 19:01",
+"who": "blundar",
+"comment": "Dumped by AMGTortoise"
+}
+},
+{
+"file": "Int712gr.bin",
+"size": 49152,
+"sha1": "af112ae0c313e8e0ad8f5ee74b96234718772371",
+"ff": 0.047,
+"head": "ba00141c051c0a1c6a00c300a10b0f1c",
+"row": {
+"obd": "OBD2 A",
+"id": "712",
+"market": "USDM",
+"ecu": "P72-???",
+"car": "?",
+"notes": "???"
+},
+"att": {
+"size": 49152,
+"date": "19 Feb 2004 - 19:01",
+"who": "blundar",
+"comment": "Dumped by AMGTortoise"
+}
+},
+{
+"file": "JDMP30_932_311code.bin",
+"size": 32769,
+"sha1": "7b9b6ea69d9a48f19c15135ed5267c1dd06b899a",
+"ff": 0.037,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": null,
+"att": {
+"size": 32769,
+"date": "20 Oct 2005 - 22:25",
+"who": "pacman",
+"comment": "94' P30-932 JDM SIR2 MT TCS ABS"
+}
+},
+{
+"file": "MSM66507_365.bin",
+"size": 49152,
+"sha1": "6ed39d7779360f64c763e0de6b9ac3f3800324a6",
+"ff": 0.035,
+"head": "be00e51ad61adb1a6a00c7000f0be01a",
+"row": {
+"obd": "OBD2 A",
+"id": "365",
+"market": "EDM",
+"ecu": "P2T-G01",
+"car": "96-99 Euro Civic VTI EK4",
+"notes": "MT, PCB Denshigiken : M1Y-C 0014T-L5000-11, no PA sensor, Knock module, Immo module"
+},
+"att": {
+"size": 49152,
+"date": "01 Mar 2004 - 16:00",
+"who": "blundar",
+"comment": "Didier's dump of a EDM P2T ECU"
+}
+},
+{
+"file": "P07-225--.bin",
+"size": 32768,
+"sha1": "4c81c83cbdf44b4506f69889dfecc4365640c187",
+"ff": 0.207,
+"head": "101f171fff1e3c00db010502f91ec603",
+"row": null,
+"att": {
+"size": 32768,
+"date": "15 Aug 2005 - 22:47",
+"who": "peluca",
+"comment": "D15Z1_VTEC-E"
+}
+},
+{
+"file": "P07-900-262MCU.bin",
+"size": 32768,
+"sha1": "ad05cb877883bdb12ea3328f879e6bb092a08607",
+"ff": 0.115,
+"head": "3124382420243c00e60110021a24ed03",
+"row": {
+"obd": "OBD1",
+"id": "262",
+"market": "JDM",
+"ecu": "P07-900",
+"car": "Civic SOHC Vtec-E 1500",
+"notes": "auto"
+},
+"att": {
+"size": 32768,
+"date": "21 Feb 2005 - 15:48",
+"who": "peluca",
+"comment": "JDM D15Z1 AT"
+}
+},
+{
+"file": "P08-001-237.bin",
+"size": 32768,
+"sha1": "487f3d10a7a421a6b30b3945d3a1b8ecbae6a2c1",
+"ff": 0.104,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": {
+"obd": "OBD1",
+"id": "237",
+"market": "JDM",
+"ecu": "P08-001",
+"car": "D15B SOHC Vtec",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 22:21",
+"who": "blundar",
+"comment": ""
+}
+},
+{
+"file": "P08-900AT.bin",
+"size": 32768,
+"sha1": "7ca101c0361925f15a446606713c5d50d696f2ba",
+"ff": 0.107,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": null,
+"att": {
+"size": 32768,
+"date": "06 May 2004 - 18:48",
+"who": "racers",
+"comment": "JDM AT Civic D15B,rom ID 70"
+}
+},
+{
+"file": "P13-G00-C3.bin",
+"size": 32768,
+"sha1": "53e77dbc2e79794b8c2114abc12260758df0be50",
+"ff": 0.221,
+"head": "83078d0748075c07b201eb0142078101",
+"row": null,
+"att": {
+"size": 32768,
+"date": "20 Jan 2006 - 21:32",
+"who": "Dodge M?",
+"comment": "93 EDM Prelude H22A1 DOHC VTEC"
+}
+},
+{
+"file": "P13-N01-E6.bin",
+"size": 32768,
+"sha1": "23c204560c11e8a17c2969ae1ac8a0f445e7dad0",
+"ff": 0.218,
+"head": "83838d87c887dc87b681eb81c2878181",
+"row": {
+"obd": "OBD1",
+"id": "E6",
+"market": "JDM",
+"ecu": "P13-N01",
+"car": "93-95 Prelude H22A",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 21:51",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "P13OEMJ50AT.bin",
+"size": 32768,
+"sha1": "48ed07e34d53b9ee88ed529f3a7f0b9b6b5b671d",
+"ff": 0.222,
+"head": "83078d0748075c07b201eb0142078101",
+"row": {
+"obd": "OBD1",
+"id": "A6",
+"market": "JDM",
+"ecu": "P13-J00/J50",
+"car": "93-95 Prelude H22A",
+"notes": "(4 plug => ABS)"
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 21:30",
+"who": "blundar",
+"comment": "P13 J50 AT"
+}
+},
+{
+"file": "P13_USDM-Stock.BIN",
+"size": 32768,
+"sha1": "dc0b0814342b82371828acc62bdd7615a1eaaac4",
+"ff": 0.221,
+"head": "83078d0748075c07b201eb0142078101",
+"row": null,
+"att": {
+"size": 32768,
+"date": "21 May 2004 - 23:35",
+"who": "ludeboom",
+"comment": "37820-P13-A10...Virgin 1993 USDM h22a1- P13...Kris"
+}
+},
+{
+"file": "P13_USDM_C2.bin",
+"size": 32768,
+"sha1": "dc0b0814342b82371828acc62bdd7615a1eaaac4",
+"ff": 0.221,
+"head": "83078d0748075c07b201eb0142078101",
+"row": {
+"obd": "OBD1",
+"id": "C2",
+"market": "USDM",
+"ecu": "P13-A10/A11",
+"car": "92-95 H22A Prelude",
+"notes": "stock ROM"
+},
+"att": {
+"size": 32768,
+"date": "21 Jul 2004 - 18:14",
+"who": "blundar",
+"comment": "USDM P13-A11 / A10"
+}
+},
+{
+"file": "P14-A11_stock.bin",
+"size": 32768,
+"sha1": "1634c542ce7a3a0c1d8676056c20e8222062512c",
+"ff": 0.263,
+"head": "83078d0748075c07b201eb0142078101",
+"row": {
+"obd": "OBD1",
+"id": "C8",
+"market": "USDM",
+"ecu": "P14-A11",
+"car": "92-95 H23A Prelude",
+"notes": "stock ROM"
+},
+"att": {
+"size": 32768,
+"date": "17 Feb 2006 - 23:15",
+"who": "borov",
+"comment": "Prelude H23A MT USA 93-95"
+}
+},
+{
+"file": "P28-230.bin",
+"size": 32769,
+"sha1": "c5fb74790ec1ede788cde33fca6d00c11fab78bd",
+"ff": 0.106,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": {
+"obd": "OBD1",
+"id": "230",
+"market": "USDM",
+"ecu": "P28-A00",
+"car": "D16Z6 SOHC",
+"notes": "manual, 66207 proc"
+},
+"att": null
+},
+{
+"file": "P29-T01-321MCU.bin",
+"size": 32768,
+"sha1": "0d9ed1e7c93e3f7d673bd2310ac953c4b1240492",
+"ff": 0.05,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "321",
+"market": "EDM",
+"ecu": "P29-T01",
+"car": "Civic 92-95",
+"notes": "ZC engine Without O2"
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 17:42",
+"who": "peluca",
+"comment": "Civic 92-95 ZC engine Without O2"
+}
+},
+{
+"file": "P30USDMCivicD16Y8203.BIN",
+"size": 32768,
+"sha1": "2444b59232c5004a057d1dc7214fcb240c31e7a5",
+"ff": 0.097,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": null,
+"att": {
+"size": 32768,
+"date": "21 Apr 2006 - 03:07",
+"who": "almskidd",
+"comment": "P2P fuel and ignition on P30"
+}
+},
+{
+"file": "P30_G00_209_EDM.bin",
+"size": 32768,
+"sha1": "552f2d41d0c934385c407cb3756bbe77f83f40a9",
+"ff": 0.096,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": {
+"obd": "OBD1",
+"id": "209",
+"market": "EDM",
+"ecu": "P30-G00",
+"car": "Civic B16A2 DOHC Vtec",
+"notes": "no PA, no knock, no ELD"
+},
+"att": {
+"size": 32768,
+"date": "16 Jun 2004 - 13:03",
+"who": "foo",
+"comment": "EDM Civic VTi B16A2 (92-95) OBD1, unmodified"
+}
+},
+{
+"file": "P54-J00-204MCUwithE2Ext.bin",
+"size": 32000,
+"sha1": "90aa3e487e62a582e8a0ef7eaa049326b59d8879",
+"ff": 0.032,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": null,
+"att": {
+"size": 32000,
+"date": "25 Oct 2005 - 18:52",
+"who": "peluca",
+"comment": "Civic Domani B18B 1800cc non-vtec"
+}
+},
+{
+"file": "P61-USDM-215.bin",
+"size": 32768,
+"sha1": "7a4ca97ed111c450b58703b6e566b13aeb1bbb4d",
+"ff": 0.068,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": {
+"obd": "OBD1",
+"id": "215",
+"market": "USDM",
+"ecu": "P61",
+"car": "Integra B17A DOHC Vtec",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 22:22",
+"who": "blundar",
+"comment": ""
+}
+},
+{
+"file": "P70-900_259_ZC_VTEC_AT.bin",
+"size": 32769,
+"sha1": "1e9de09df392ceeed87234ebd8bf31b164281517",
+"ff": 0.053,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "259",
+"market": "JDM",
+"ecu": "P70-900",
+"car": "ZC Vtec",
+"notes": "AT"
+},
+"att": {
+"size": 32769,
+"date": "27 Feb 2005 - 10:59",
+"who": "Serg-Integra",
+"comment": "JDM ZC VTEC AT Domani MA-4 93'"
+}
+},
+{
+"file": "P73_M66507-715.bin",
+"size": 49152,
+"sha1": "fd15ffa889d7724c061f3d52e4dbbb36db108024",
+"ff": 0.223,
+"head": "b600fc19ed19f2191b88bf00d20af719",
+"row": {
+"obd": "OBD2 A",
+"id": "715",
+"market": "EDM",
+"ecu": "P73-G01",
+"car": "ITR B18C6",
+"notes": "MT, 66507, board M1Y-C 014T-L5000-01 no PA, immo, KS"
+},
+"att": {
+"size": 49152,
+"date": "19 Feb 2004 - 18:13",
+"who": "blundar",
+"comment": "Didier Pelegri's dump of a P73-715"
+}
+},
+{
+"file": "P74-USDM-214.bin",
+"size": 32768,
+"sha1": "732ca48d31213e21ed0931806dd7701db7e645e6",
+"ff": 0.535,
+"head": "b214ad14a914920030383c00ad144113",
+"row": {
+"obd": "OBD1",
+"id": "214",
+"market": "USDM",
+"ecu": "P74",
+"car": "Integra B18",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 22:22",
+"who": "blundar",
+"comment": ""
+}
+},
+{
+"file": "P91-900-253MCU.bin",
+"size": 32000,
+"sha1": "ca7cdee33d8a0d839b0773733a9c64dfcef39a86",
+"ff": 0.037,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "253",
+"market": "JDM",
+"ecu": "P91-900",
+"car": "Civic EJ1 Coupe D16Z SOHC Vtec",
+"notes": ""
+},
+"att": {
+"size": 32000,
+"date": "02 Sep 2004 - 00:22",
+"who": "peluca",
+"comment": "ZC-SOHC-VTEC -AT-JDM"
+}
+},
+{
+"file": "PH3-0732-88-89-Accord.bin",
+"size": 32768,
+"sha1": "ec81a1d6b78e54eeacddace88ed6793608c4b608",
+"ff": 0.174,
+"head": "020100020fe6ffffffffff0216ecffff",
+"row": {
+"obd": "OBD0",
+"id": "21",
+"market": "JDM",
+"ecu": "PH3-0732",
+"car": "Accord 88-89 B20A",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "30 Jan 2006 - 07:31",
+"who": "carotman",
+"comment": "88-89 Accord JDM B20A"
+}
+},
+{
+"file": "PJ0_L022.BIN",
+"size": 32768,
+"sha1": "234432f74d1c201a010ea8b3d2def823c4b85fb3",
+"ff": 0.344,
+"head": "020101022816ffffffffff021087ffff",
+"row": {
+"obd": "OBD0",
+"id": "52",
+"market": "USDM",
+"ecu": "PJ0-L022",
+"car": "88-89 Accord LX-i Cali Emissions",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "08 Feb 2006 - 23:09",
+"who": "carotman",
+"comment": "88-89 Accord PJ0 California Emissions (Oki based)"
+}
+},
+{
+"file": "PJ1_ZC87",
+"size": 16384,
+"sha1": "fb72e85cd156caf92cd80e6c6d1cfecfe72aa18e",
+"ff": 0.007,
+"head": "020026020b69ffffffffff020026ffff",
+"row": null,
+"att": {
+"size": 16384,
+"date": "03 Oct 2004 - 21:47",
+"who": "87zc1crx",
+"comment": "ZC-1 - JDM 87 ZC in PJ1 ecu"
+}
+},
+{
+"file": "PK2-6660-53.bin",
+"size": 32768,
+"sha1": "85e661e0531529ba0c491734dbd531fe796b1931",
+"ff": 0.091,
+"head": "0301ff0313d7ffffffffff031b5dffff",
+"row": {
+"obd": "OBD0",
+"id": "53",
+"market": "USDM",
+"ecu": "PK2-6660",
+"car": "Prelude 90-91",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 22:06",
+"who": "blundar",
+"comment": "origin unknown"
+}
+},
+{
+"file": "PK2-rom-51.bin",
+"size": 32768,
+"sha1": "803397054ddaf877fc668f069f17ccc149c653ac",
+"ff": 0.089,
+"head": "020100021199ffffffffff021980ffff",
+"row": {
+"obd": "OBD0",
+"id": "51",
+"market": "JDM",
+"ecu": "PK2",
+"car": "Prelude 90-91",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 21:54",
+"who": "blundar",
+"comment": "unknown origin"
+}
+},
+{
+"file": "PM6-A09-65.bin",
+"size": 17408,
+"sha1": "ea98dbe6f9956df67de9a4d9f9e8636c59e3f889",
+"ff": 0.027,
+"head": "021600c0e0c083c0826146c0e0c0d0c0",
+"row": {
+"obd": "OBD0",
+"id": "65",
+"market": "USDM/CDM",
+"ecu": "PM6-A09/C00",
+"car": "CRX 90-91",
+"notes": ""
+},
+"att": {
+"size": 17408,
+"date": "31 Mar 2004 - 22:22",
+"who": "blundar",
+"comment": ""
+}
+},
+{
+"file": "PM7-E020-121.bin",
+"size": 16385,
+"sha1": "ec4a215b3f94403accc12679f5ba6ced7ce90ff4",
+"ff": 0.016,
+"head": "012c00c0e0c083c082613bc0e0c0d0c0",
+"row": {
+"obd": "OBD0",
+"id": "121",
+"market": "EDM",
+"ecu": "PM7-E020",
+"car": "CRX 88-89",
+"notes": ""
+},
+"att": {
+"size": 16385,
+"date": "31 Mar 2004 - 22:22",
+"who": "blundar",
+"comment": ""
+}
+},
+{
+"file": "PR3-900-93.bin",
+"size": 32768,
+"sha1": "5a78e60674da22283c5502977c151fe0a3f1f0ed",
+"ff": 0.486,
+"head": "3a1961195d198f00ca18670061193219",
+"row": {
+"obd": "OBD0",
+"id": "93",
+"market": "JDM",
+"ecu": "PR3-J00/900",
+"car": "89-91 B16A DA6",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 22:23",
+"who": "blundar",
+"comment": ""
+}
+},
+{
+"file": "PR5-003-59.bin",
+"size": 32768,
+"sha1": "83e53e103fbee6f2b67c74791bab5ec245dacb20",
+"ff": 0.488,
+"head": "021600c0e0c083c0826146c0e0c0d0c0",
+"row": {
+"obd": "OBD0",
+"id": "59",
+"market": "JDM",
+"ecu": "PR5-003",
+"car": "90-91 Integra ZXi (1.6 sohc)",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 22:03",
+"who": "blundar",
+"comment": "unkown origin"
+}
+},
+{
+"file": "PT3_A54.BIN",
+"size": 32768,
+"sha1": "506be4873b9dcca17fce3560f8ecf21399cff5fa",
+"ff": 0.116,
+"head": "9f019801260118013124b700b900af00",
+"row": null,
+"att": {
+"size": 32768,
+"date": "31 Jan 2006 - 23:25",
+"who": "carotman",
+"comment": "90-93 Accord USDM F22A1"
+}
+},
+{
+"file": "PW0-000-71.BIN",
+"size": 32768,
+"sha1": "63babf2112db174dfd21b3e8db9ddf04aea1453b",
+"ff": 0.537,
+"head": "d816ff16fb168f0084156700ff16c215",
+"row": {
+"obd": "OBD0",
+"id": "71",
+"market": "JDM",
+"ecu": "PW0-000",
+"car": "CRX SiR 89-91",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 22:24",
+"who": "blundar",
+"comment": ""
+}
+},
+{
+"file": "PW0-X00.bin",
+"size": 32768,
+"sha1": "3c2913ffb3c57f1b0c41607933586a0743b62422",
+"ff": 0.547,
+"head": "73169a1696168f001f1567009a165d15",
+"row": null,
+"att": {
+"size": 32768,
+"date": "29 Sep 2005 - 14:47",
+"who": "Dodge M?",
+"comment": ""
+}
+},
+{
+"file": "Pm7-0330-50.bin",
+"size": 32768,
+"sha1": "65f0c0ff18b1e8f68d25b21555aa81a00d5c4b05",
+"ff": 0.473,
+"head": "012f00c0e0c083c082615ac0e0c0d0c0",
+"row": {
+"obd": "OBD0",
+"id": "50",
+"market": "JDM/EDM",
+"ecu": "PM7-9040/0330",
+"car": "CRX Si 89-",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 21:53",
+"who": "blundar",
+"comment": "thanks Mark Lamond"
+}
+},
+{
+"file": "STANDARD.BIN",
+"size": 32768,
+"sha1": "d635ec3bd76d6c909609f7cfcc199cd8f020e1a9",
+"ff": 0.037,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": null,
+"att": {
+"size": 32768,
+"date": "17 Feb 2005 - 15:00",
+"who": "guru",
+"comment": "JDM Eg6 sir2 b16a TCS MT"
+}
+},
+{
+"file": "STOCK_PW0-E00_76.bin",
+"size": 16384,
+"sha1": "15a6c4fb3bbcc178f529ac16df46328df4d1a527",
+"ff": 0.094,
+"head": "73169a1696168f001f1567009a165d15",
+"row": null,
+"att": {
+"size": 16384,
+"date": "21 Apr 2006 - 23:07",
+"who": "Unf",
+"comment": "PW0-E00, EDM"
+}
+},
+{
+"file": "Stock_P30-900_AT.BIN",
+"size": 32768,
+"sha1": "8ac92bbcde2e7693489ecd43a5b0b5938c037b6a",
+"ff": 0.096,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": {
+"obd": "OBD1",
+"id": "",
+"market": "JDM",
+"ecu": "P30-900",
+"car": "91 EG9 Civic Ferio Sir B16A AT (155 hp 15,6 kg*m)",
+"notes": "This dump was in an external ROM of the stock P30-900 ECU."
+},
+"att": {
+"size": 32768,
+"date": "16 Feb 2005 - 16:54",
+"who": "Kotey.M",
+"comment": "JDM 91 EG9 Sir B16A AT (155 hp 15,6 kg*m) P30-900"
+}
+},
+{
+"file": "Stock_P30-901_AT.bin",
+"size": 32769,
+"sha1": "1fbfd68e8209d1ceef1a8fa5a4d92e7278e7ee80",
+"ff": 0.048,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "",
+"market": "JDM",
+"ecu": "P30-901",
+"car": "92 EG6 Civic Sir B16A AT (155 hp 15,6 kg*m)",
+"notes": "This dump was in an internal ROM of the stock P30-901 ECU. But Crome opens it as a P28 Based... This ECU doesn't have ELD."
+},
+"att": {
+"size": 32769,
+"date": "16 Feb 2005 - 17:01",
+"who": "Kotey.M",
+"comment": "JDM 92 EG6 Sir B16A AT (155 hp 15,6 kg*m) P30-901"
+}
+},
+{
+"file": "Stock_P30-950_MT.bin",
+"size": 32768,
+"sha1": "21d8505041168dd3dd095267dd61bdb5801d8752",
+"ff": 0.085,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": null,
+"att": {
+"size": 32768,
+"date": "16 Feb 2005 - 17:06",
+"who": "Kotey.M",
+"comment": "JDM 92 EG2 Sir B16A MT (170 hp 16 kg*m) P30-950"
+}
+},
+{
+"file": "d16a8_stock.BIN",
+"size": 32768,
+"sha1": "c301a2e472e230eb1061af9c222723e4d0161157",
+"ff": 0.0,
+"head": "012f0080a080838082210a80a0808080",
+"row": null,
+"att": {
+"size": 32768,
+"date": "03 Oct 2004 - 21:44",
+"who": "87zc1crx",
+"comment": "D16A8 - EDM ZC in PP5 ecu"
+}
+},
+{
+"file": "innova_P51A.BIN",
+"size": 32768,
+"sha1": "6bb536da55c62a4c8d129553df74d9037c05b5a0",
+"ff": 0.273,
+"head": "83078d0748075c07b201eb0142078101",
+"row": {
+"obd": "OBD1",
+"id": "B4",
+"market": "JDM",
+"ecu": "P51-900",
+"car": "92 Ascot Innova 2,3Si-Z H23A DOHC",
+"notes": "66911"
+},
+"att": {
+"size": 32768,
+"date": "06 Feb 2005 - 17:59",
+"who": "sens",
+"comment": "JDM 92 Ascot Innova 2,3Si-Z H23A"
+}
+},
+{
+"file": "int233stock.bin",
+"size": 32768,
+"sha1": "329e3c737f3c2acb1af9edaaef95c6a3fd7d8cfa",
+"ff": 0.074,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": {
+"obd": "OBD1",
+"id": "233",
+"market": "USDM",
+"ecu": "PR4-A61",
+"car": "92-93 USDM integra B18",
+"notes": "(??)Auto, with EGR!!!"
+},
+"att": {
+"size": 32768,
+"date": "25 Sep 2005 - 23:28",
+"who": "blundar",
+"comment": "PR4-A61 USDM w/ EGR"
+}
+},
+{
+"file": "obd1-p29-224_normal.bin",
+"size": 32768,
+"sha1": "40ce5c735ce1571f1218b7b483b666fc1fe6c20c",
+"ff": 0.097,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": {
+"obd": "OBD1",
+"id": "224",
+"market": "EDM?",
+"ecu": "P29",
+"car": "DOHC D16A9",
+"notes": "by ELF"
+},
+"att": {
+"size": 32768,
+"date": "18 May 2004 - 09:32",
+"who": "ELF",
+"comment": "D16A9 OBD1 P29-224"
+}
+},
+{
+"file": "orgasm_p28.bin",
+"size": 32769,
+"sha1": "20ac045e95871f2646f6b3049a310dad1346c45e",
+"ff": 0.06,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "208",
+"market": "EDM",
+"ecu": "P28-G00/G50",
+"car": "Civic D16Z6 SOHC VTec",
+"notes": ""
+},
+"att": {
+"size": 32769,
+"date": "30 Aug 2004 - 19:57",
+"who": "ej8-civic_coupe",
+"comment": "P28-G00/G50 (208)"
+}
+},
+{
+"file": "p05-USDM-231.bin",
+"size": 32769,
+"sha1": "1739b72fa80f2df2e64260fe62185c5fb348ba14",
+"ff": 0.114,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": {
+"obd": "OBD1",
+"id": "231",
+"market": "USDM",
+"ecu": "P05",
+"car": "Civic CX D15B8 SOHC",
+"notes": "1 wire O2 link"
+},
+"att": {
+"size": 32769,
+"date": "31 Mar 2004 - 22:21",
+"who": "blundar",
+"comment": "unknown origin"
+}
+},
+{
+"file": "p06-301.bin",
+"size": 32769,
+"sha1": "30ecf917638ed21477c412582ef5731211d6ca81",
+"ff": 0.05,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "301",
+"market": "USDM/CDN",
+"ecu": "P06-A02",
+"car": "Civic DX D15B7 SOHC",
+"notes": ""
+},
+"att": {
+"size": 32769,
+"date": "09 Apr 2005 - 01:36",
+"who": "blundar",
+"comment": "USDM P06-301"
+}
+},
+{
+"file": "p06-import-only.bin",
+"size": 32768,
+"sha1": "9bdd7e3c3eff2c851e28ac42c0cf3a79d44af7e2",
+"ff": 0.05,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": null,
+"att": {
+"size": 32768,
+"date": "17 Dec 2006 - 15:49",
+"who": "mtxmatrixx",
+"comment": "thanks ..Andrew. p6 bin file"
+}
+},
+{
+"file": "p06-q00-314.bin",
+"size": 32768,
+"sha1": "582a84307afd6f8f6f0af80d014d38dec148be97",
+"ff": 0.05,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "314",
+"market": "Oz DM",
+"ecu": "P06-Q00/Q50",
+"car": "Civic D15B SOHC",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:30",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "p07-g01-218.bin",
+"size": 32768,
+"sha1": "cf66e5546dc8ef499e3da4df12466969f1ad6a2e",
+"ff": 0.9,
+"head": "5f01660148014e014e0140004e014e01",
+"row": {
+"obd": "OBD1",
+"id": "218",
+"market": "JDM",
+"ecu": "P07-G01",
+"car": "Civic SOHC Vtec-E 1500",
+"notes": "complement to \"252\" proc - Wideband?"
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:31",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "p07-g01-252.bin",
+"size": 32768,
+"sha1": "31cd137772647c89e1c922d8fca1eab4f4046b85",
+"ff": 0.198,
+"head": "101f171fff1e3c00db010502f91ec603",
+"row": {
+"obd": "OBD1",
+"id": "252",
+"market": "JDM",
+"ecu": "P07-G01",
+"car": "Civic SOHC Vtec-E 1500",
+"notes": "(2nd CPU)"
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:31",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "p08-911-243.bin",
+"size": 32768,
+"sha1": "65c0cf24845f30ca280737188576761f5a822f08",
+"ff": 0.059,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "243",
+"market": "JDM",
+"ecu": "P08-010/911",
+"car": "D15B SOHC Vtec",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:31",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "p08-n01-283.bin",
+"size": 32768,
+"sha1": "0a20a23fb652853a637120b4f1ac313150606632",
+"ff": 0.419,
+"head": "de21e52120223c000a01350126222622",
+"row": {
+"obd": "OBD1",
+"id": "283",
+"market": "JDM",
+"ecu": "P08-N01",
+"car": "D15B SOHC Vtec",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:31",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "p0a-q50-d5.bin",
+"size": 32768,
+"sha1": "22c8728687e5f26f19230d4c6abe8e3898c45770",
+"ff": 0.28,
+"head": "13071d07ba06d106ab01e401b4067a01",
+"row": {
+"obd": "OBD1",
+"id": "D5",
+"market": "Oz DM",
+"ecu": "P0A-Q00/Q50",
+"car": "94-95 Accord Ex",
+"notes": "66911"
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 21:41",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "p0c-q00-d8.bin",
+"size": 32768,
+"sha1": "93f889d57662b705860ffcbb2682ed3878703872",
+"ff": 0.299,
+"head": "13071d07ba06d106ab01e401b4067a01",
+"row": {
+"obd": "OBD1",
+"id": "D8",
+"market": "Oz DM",
+"ecu": "P0C-Q00",
+"car": "Accord Exi F22B",
+"notes": "66911"
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 21:42",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "p0c-q10-L3.bin",
+"size": 32768,
+"sha1": "be4be1479be0d61c8cd234f30871d2664e590292",
+"ff": 0.339,
+"head": "13071d07ba06d106ab01e401b4067a01",
+"row": {
+"obd": "OBD1",
+"id": "L3",
+"market": "Oz DM",
+"ecu": "P0C-Q10",
+"car": "Accord Exi F22B",
+"notes": "66911, immo"
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 21:51",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "p12-a00.bin",
+"size": 32768,
+"sha1": "e74e55f32bbd8d5d680530de56b2efd62cd99fc7",
+"ff": 0.266,
+"head": "83078d0748075c07b201eb0142078101",
+"row": {
+"obd": "OBD1",
+"id": "C1",
+"market": "?",
+"ecu": "P12-A00",
+"car": "?",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 21:42",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "p12-a00.rom",
+"size": 32768,
+"sha1": "a100a77765ed644ec1400deb0a6cf165c28bb1a2",
+"ff": 0.267,
+"head": "83078d0748075c07b201eb0142078101",
+"row": {
+"obd": "OBD1",
+"id": "A9",
+"market": "USDM",
+"ecu": "P12-A00",
+"car": "Prelude S F22A",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 21:29",
+"who": "blundar",
+"comment": "unknown origin"
+}
+},
+{
+"file": "p14-q00-c0.bin",
+"size": 32768,
+"sha1": "1f5e0a5f2ac3747450fdc5afe978bbb0e858be67",
+"ff": 0.265,
+"head": "83078d0748075c07b201eb0142078101",
+"row": {
+"obd": "OBD1",
+"id": "C0",
+"market": "Oz DM",
+"ecu": "P14-Q00",
+"car": "93-95 Prelude Si H23A",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 21:42",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "p14-q52-e4.bin",
+"size": 32768,
+"sha1": "3c1d0feecf640450bf6c11c43579de71d9949b46",
+"ff": 0.262,
+"head": "83078d0748075c07b201eb0142078101",
+"row": {
+"obd": "OBD1",
+"id": "E4",
+"market": "Oz DM",
+"ecu": "P14-Q52",
+"car": "93-95 Prelude Si H23A",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 21:42",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "p14.bin",
+"size": 32768,
+"sha1": "df1cfddd4a3e739d7f802d9c3f2b05665399e8ce",
+"ff": 0.265,
+"head": "83078d0748075c07b201eb0142078101",
+"row": {
+"obd": "OBD1",
+"id": "A8",
+"market": "Oz DM",
+"ecu": "P14-Q00",
+"car": "93-95 Prelude Si H23A",
+"notes": "4WS"
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 21:30",
+"who": "blundar",
+"comment": "unknown origin"
+}
+},
+{
+"file": "p28-q50-315.bin",
+"size": 32768,
+"sha1": "e693d3e5f37abda33adfb6f93f2ff29e3ea41cdf",
+"ff": 0.049,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "315",
+"market": "Oz DM",
+"ecu": "P28-Q50",
+"car": "Civic D16Z? SOHC Vtec",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:31",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "p29-q01-244.bin",
+"size": 32768,
+"sha1": "a2cac82f037f2a22ecbd6877f4701a589406269c",
+"ff": 0.061,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": {
+"obd": "OBD1",
+"id": "244",
+"market": "Oz DM",
+"ecu": "P29-Q01",
+"car": "Civic D16A ZC DOHC",
+"notes": "OBD1 ZC"
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:32",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "p29-q50-202.bin",
+"size": 32768,
+"sha1": "61e9da0d06a61b80a69cea903296fa526f317629",
+"ff": 0.108,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": {
+"obd": "OBD1",
+"id": "202",
+"market": "JDM",
+"ecu": "P29-900/000",
+"car": "Civic D16A ZC DOHC",
+"notes": "OBD1 ZC"
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:32",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "p30-010-244MCU-extensionG8.bin",
+"size": 32000,
+"sha1": "ecba9207580700aeff2beac6184f8500bda39d61",
+"ff": 0.026,
+"head": "ed24f424dc243c00e9011302d624ed03",
+"row": null,
+"att": {
+"size": 32000,
+"date": "13 Sep 2004 - 03:49",
+"who": "peluca",
+"comment": "P30 JDM MT"
+}
+},
+{
+"file": "p30-900JDM-AT.bin",
+"size": 32768,
+"sha1": "8ac92bbcde2e7693489ecd43a5b0b5938c037b6a",
+"ff": 0.096,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": null,
+"att": {
+"size": 32768,
+"date": "06 May 2004 - 18:37",
+"who": "racers",
+"comment": "JDM AT Civic Ferio, rom ID 73"
+}
+},
+{
+"file": "p30-j00-240.bin",
+"size": 32768,
+"sha1": "21d8505041168dd3dd095267dd61bdb5801d8752",
+"ff": 0.085,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": {
+"obd": "OBD1",
+"id": "240",
+"market": "JDM",
+"ecu": "P30-J00",
+"car": "Civic B16A DOHC Vtec",
+"notes": "(square ECU) Usually already ready for a chip"
+},
+"att": {
+"size": 32768,
+"date": "05 May 2005 - 03:42",
+"who": "R-editor",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "p39-n01-f6.rom",
+"size": 32768,
+"sha1": "5225a64e78f2e7578b24d7c899917fdcd5775535",
+"ff": 0.263,
+"head": "83078d0748075c07b201eb0142078101",
+"row": null,
+"att": {
+"size": 32768,
+"date": "11 May 2004 - 02:51",
+"who": "acongdon",
+"comment": ""
+}
+},
+{
+"file": "p39-n50-89.bin",
+"size": 32768,
+"sha1": "a1a1610e5ea7f82fc779e3b0545d5d50092a8dc5",
+"ff": 0.271,
+"head": "83078c0748075c07b000eb0040078000",
+"row": {
+"obd": "OBD1",
+"id": "B9",
+"market": "JDM",
+"ecu": "P39-N50",
+"car": "92-96 Prelude F22B DOHC",
+"notes": "66911"
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 21:31",
+"who": "blundar",
+"comment": "P39-N50 ECU"
+}
+},
+{
+"file": "p75-q01-270.bin",
+"size": 32768,
+"sha1": "240e2c20b34ed7246ed84c2be4dd41456f107f0a",
+"ff": 0.172,
+"head": "7e2385236d233c00ee0118026723bf03",
+"row": {
+"obd": "OBD1",
+"id": "270",
+"market": "JDM",
+"ecu": "P75-?",
+"car": "Integra Integra B18B Esi DOHC",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:32",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "pk2-0133-10.bin",
+"size": 32768,
+"sha1": "e597649fced92ee114a3ea1c1501a32d8e70530f",
+"ff": 0.117,
+"head": "020100021199ffffffffff021980ffff",
+"row": {
+"obd": "OBD0",
+"id": "10",
+"market": "JDM",
+"ecu": "PK2-0133",
+"car": "Prelude 90-91",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 21:52",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "pk2-6214-12.bin",
+"size": 32768,
+"sha1": "d3501e771aa1e663d74a96209addb4f4f9145f18",
+"ff": 0.105,
+"head": "020100021418ffffffffff021c36ffff",
+"row": {
+"obd": "OBD0",
+"id": "12",
+"market": "Oz DM",
+"ecu": "PK2-6214",
+"car": "Prelude 88-89",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 21:52",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "pk2-6220-27.bin",
+"size": 32768,
+"sha1": "31321860cb5f7100368127ae27cd64291360bc18",
+"ff": 0.067,
+"head": "020100021418ffffffffff021c36ffff",
+"row": {
+"obd": "OBD0",
+"id": "27",
+"market": "Oz DM",
+"ecu": "PK2-6220",
+"car": "Prelude 90-91",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 21:53",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "pk2-6640-19.bin",
+"size": 32768,
+"sha1": "622cca510ceedc5f65af2f4c599f0a1bb9d21173",
+"ff": 0.081,
+"head": "020100021418ffffffffff021c36ffff",
+"row": {
+"obd": "OBD0",
+"id": "19",
+"market": "USDM",
+"ecu": "PK2-6640",
+"car": "Prelude 88-89 Canadian",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "24 Feb 2006 - 16:57",
+"who": "carotman",
+"comment": "Canadian Prelude 88-89 2.0SI Manual"
+}
+},
+{
+"file": "pr3-901-58.bin",
+"size": 32768,
+"sha1": "2c3cb009825776a1e4d5f8b9772713279222f502",
+"ff": 0.49,
+"head": "92168f0096166b1696166b164116cd00",
+"row": {
+"obd": "OBD0",
+"id": "58",
+"market": "JDM",
+"ecu": "PR3-901",
+"car": "89-91 B16A EF8/9",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "05 May 2005 - 03:38",
+"who": "R-editor",
+"comment": "unknown origin"
+}
+},
+{
+"file": "pr3-j01-205.bin",
+"size": 32768,
+"sha1": "c9283ed551ea005419883b5dcbbfac7853c1acff",
+"ff": 0.086,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": {
+"obd": "OBD1",
+"id": "205",
+"market": "JDM",
+"ecu": "PR3-J01",
+"car": "92-93 Integra XSi B16A",
+"notes": "no inj test, no PA, yes knock"
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:33",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "pr3-j51-219.bin",
+"size": 32768,
+"sha1": "b9e586a49b0cc260841dc84b3df8a95fbaa76935",
+"ff": 0.086,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": {
+"obd": "OBD1",
+"id": "219",
+"market": "JDM",
+"ecu": "PR3-J51",
+"car": "92-93 Integra XSi B16A",
+"notes": "no inj test, no PA, yes knock"
+},
+"att": {
+"size": 32768,
+"date": "11 Aug 2004 - 18:33",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "pr4-USDM-232.bin",
+"size": 32769,
+"sha1": "79f232d02d061b59a90b9387bb4a762508da0ac4",
+"ff": 0.074,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": {
+"obd": "OBD1",
+"id": "232",
+"market": "USDM",
+"ecu": "P75",
+"car": "Integra B18B GS DOHC",
+"notes": "(Also PR4)"
+},
+"att": {
+"size": 32769,
+"date": "31 Mar 2004 - 22:23",
+"who": "blundar",
+"comment": ""
+}
+},
+{
+"file": "pr4-a02.bin.bin",
+"size": 32768,
+"sha1": "48bc3662467589569c17d15e095f244b4f4a176d",
+"ff": 0.378,
+"head": "010101010303ffffffffffffe1e1d1d1",
+"row": {
+"obd": "OBD0",
+"id": "??",
+"market": "USDM",
+"ecu": "PR4-A02",
+"car": "90 Integra LS B18a",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "09 Sep 2004 - 06:28",
+"who": "eficker",
+"comment": "Stock 90 LS Teg"
+}
+},
+{
+"file": "pr4-a06.bin.bin",
+"size": 32768,
+"sha1": "48bc3662467589569c17d15e095f244b4f4a176d",
+"ff": 0.378,
+"head": "010101010303ffffffffffffe1e1d1d1",
+"row": null,
+"att": {
+"size": 32768,
+"date": "09 Sep 2004 - 06:25",
+"who": "eficker",
+"comment": "Stock 90 LS Teg"
+}
+},
+{
+"file": "pr4-q02-54.rom",
+"size": 32768,
+"sha1": "449f4dfb9f761e522eeca95ea5913228f70359c7",
+"ff": 0.395,
+"head": "012f0002030fffffffffffc0e0c0d0c0",
+"row": {
+"obd": "OBD0",
+"id": "54",
+"market": "Oz DM",
+"ecu": "PR4-Q02",
+"car": "90-91 Integra LS/GS B18a",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 21:54",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "pr4-q51-33.bin",
+"size": 32768,
+"sha1": "41ec1e6129b641e349d755a504558e35652ef7af",
+"ff": 0.41,
+"head": "012f0002030fffffffffffc0e0c0d0c0",
+"row": {
+"obd": "OBD0",
+"id": "33",
+"market": "Oz DM",
+"ecu": "PR4-Q51",
+"car": "88-89 Integra LS/GS B18a",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 21:55",
+"who": "blundar",
+"comment": "origin unknown"
+}
+},
+{
+"file": "pr4-q60-92.bin",
+"size": 32768,
+"sha1": "eba847aa16e4a2014f676d8f455c16a0bfb4bf6a",
+"ff": 0.394,
+"head": "012f0002030fffffffffffc0e0c0d0c0",
+"row": {
+"obd": "OBD0",
+"id": "92",
+"market": "Oz DM",
+"ecu": "PR4-Q60",
+"car": "90-91 Integra LS/GS B18a",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 22:23",
+"who": "blundar",
+"comment": ""
+}
+},
+{
+"file": "pr4-q61-235.bin",
+"size": 32768,
+"sha1": "6a5dcaaca117ba7e039526884775ce58f5fabd7a",
+"ff": 0.074,
+"head": "e221e921d1213c00d301fd01cb21dc03",
+"row": {
+"obd": "OBD1",
+"id": "235",
+"market": "Oz DM",
+"ecu": "PR4-Q61",
+"car": "Integra B18A GS DOHC",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "26 May 2004 - 01:37",
+"who": "acongdon",
+"comment": ""
+}
+},
+{
+"file": "pt3-q50-83.bin",
+"size": 32768,
+"sha1": "6bdc35884a45382c50feb1364490e1efa254ab3e",
+"ff": 0.059,
+"head": "a701a0013c017a01fd210d010f01a500",
+"row": {
+"obd": "OBD1",
+"id": "83",
+"market": "Oz DM",
+"ecu": "PT3-Q50",
+"car": "Accord",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 22:23",
+"who": "blundar",
+"comment": ""
+}
+},
+{
+"file": "pt6-j50-d2.bin",
+"size": 32768,
+"sha1": "330af99bb97a5f7c0bb8eddc5cc9ed53bff3c4f5",
+"ff": 0.057,
+"head": "99019201260158010b22f700f900af00",
+"row": {
+"obd": "OBD1",
+"id": "D2",
+"market": "JDM",
+"ecu": "PT6-J50",
+"car": "Accord",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 21:43",
+"who": "blundar",
+"comment": "thanks Andrew Congdon"
+}
+},
+{
+"file": "pt6-q50-97.rom",
+"size": 32768,
+"sha1": "80162319cd1f3a79b94ae1668f908ddbfc93f2b9",
+"ff": 0.057,
+"head": "99019201260158010b22f700f900af00",
+"row": {
+"obd": "OBD1",
+"id": "97",
+"market": "Oz DM",
+"ecu": "PT6-Q50",
+"car": "Accord",
+"notes": ""
+},
+"att": {
+"size": 32768,
+"date": "31 Mar 2004 - 22:24",
+"who": "blundar",
+"comment": ""
+}
+}
+]

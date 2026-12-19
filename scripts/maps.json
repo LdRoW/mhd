@@ -1,0 +1,2492 @@
+{
+"P07": {
+"ram": [
+[
+"",
+"",
+"",
+""
+],
+[
+"00CC",
+"1",
+"Speed sensor",
+"Km/h"
+],
+[
+"00D9",
+"1",
+"ECT sensor",
+"0v-5v 0x00-0xFF"
+]
+],
+"rom": [
+[
+"1292",
+"1",
+"Vtec Coolant Temp Check",
+"(0xD8 enables, 0xFF disables)"
+],
+[
+"1997",
+"1",
+"Speed limiter Value",
+"B7 is 183 km/h (114mph); FE is 254 km/h (158 mph)"
+],
+[
+"1998",
+"2",
+"Speed Limiter Routine Bypass",
+"Change from jge label_something to two NOPs (00 00) to disable speed limiter"
+],
+[
+"2BA3",
+"2",
+"Checksum Jump Instruction",
+"Change JEQ 2BB6 (C9 10) to SJ 2BB6 (CB ??) to disable checksum"
+],
+[
+"60E6",
+"1",
+"Vtec Enable",
+"(0xFF enables, 0x00 disables) need to verify ?"
+],
+[
+"60E7",
+"1",
+"Knock Enable",
+"(0xFF enables, 0x00 disables) need to verify ?"
+],
+[
+"60FA",
+"1",
+"Vtec VSS Check",
+"(0x00 enables, 0xFF disables) need to verify ?"
+],
+[
+"60FB",
+"1",
+"Debug Mode",
+"(0xFF enables, 0x00 disables) need to verify ?"
+],
+[
+"",
+"Revision: r1.3 - 26 Jun 2005 - 05:29 GMT - markese",
+"{ Edit | Attach | History | More }",
+""
+]
+]
+},
+"P0A": {
+"ram": [
+[
+"",
+"",
+"",
+""
+],
+[
+"",
+"1",
+"MAP sensor",
+""
+],
+[
+"",
+"1",
+"Tps Sensor",
+"OBD1_8bit TPS"
+],
+[
+"",
+"2",
+"RPM in 16bit form",
+""
+],
+[
+"",
+"1",
+"ECT Sensor",
+"??"
+],
+[
+"",
+"1",
+"VSS Sensor",
+"km/h"
+],
+[
+"",
+"1",
+"Column of table",
+"See ROM @6050 - mBar scale"
+],
+[
+"",
+"1",
+"Row of low cam table",
+"See ROM @6000 - low cam RPM scale"
+],
+[
+"",
+"1",
+"Row of high cam table",
+"See ROM @6028 - high cam RPM scale"
+],
+[
+"",
+"2",
+"CEL Word #1",
+"contains 0x0000 otherwise a bit depending on CEL"
+],
+[
+"",
+"2",
+"CEL Word #2",
+"contains 0x0000 otherwise a bit depending on CEL"
+],
+[
+"",
+"2",
+"CEL Word #3",
+"contains 0x0000 otherwise a bit depending on CEL"
+],
+[
+"",
+"2",
+"CEL Word #4",
+"contains 0x0000 otherwise a bit depending on CEL"
+],
+[
+"",
+"2",
+"Actual Rev Cut",
+"OBD1_16bit RPM"
+],
+[
+"",
+"2",
+"Actual Rev Resume",
+"OBD1_16bit RPM"
+],
+[
+"",
+"1",
+"Current RPM in 8bit form",
+""
+],
+[
+"",
+"1b",
+"VTEC Active",
+"??"
+],
+[
+"",
+"1b",
+"A/C Switch Input",
+"If pin B5 (ACS) is grounded, 0x0224.0 will read 1"
+],
+[
+"",
+"1",
+"RPM in 8bit form",
+""
+],
+[
+"",
+"1",
+"O2 sensor",
+"???"
+],
+[
+"",
+"1",
+"IAT sensor",
+"0v-5v 0x00-0xFF"
+],
+[
+"",
+"1",
+"Baro Sensor",
+"0v-5v 0x00-0xFF"
+],
+[
+"",
+"1",
+"ECT sensor",
+"0v-5v 0x00-0xFF"
+]
+],
+"rom": [
+[
+"0C90",
+"4",
+"Checksum Jump Instruction",
+"Change 909DF17F->03A40C00 to disable checksum"
+],
+[
+"",
+"2",
+"High Cam Rev Limit Reset",
+"Moved to memory here as well as the later entries"
+],
+[
+"",
+"2",
+"High Cam Rev Limit Set",
+"Moved to memory here as well as the later entries"
+],
+[
+"",
+"1",
+"Speed Limiter",
+"0-255km/h (0-159MPH) FF disables speed limiter"
+],
+[
+"",
+"1",
+"VTEC Coolant Temp Check",
+"(0x44 enables, 0xFF disables)"
+],
+[
+"",
+"2",
+"Low Cam Rev Limit Reset",
+"OBD1_16bit RPM format"
+],
+[
+"",
+"2",
+"Low Cam Rev Limit Set",
+"OBD1_16bit RPM format"
+],
+[
+"",
+"2",
+"High Cam Rev Limit Reset",
+"OBD1_16bit RPM format"
+],
+[
+"",
+"2",
+"High Cam Rev Limit Set",
+"OBD1_16bit RPM format"
+],
+[
+"6000",
+"40",
+"Low Cam Rev Scalar 1x40",
+"Each scalar is in OBD1_16bit RPM format"
+],
+[
+"6028",
+"40",
+"High Cam Rev Scalar 1x40",
+"Each scalar is in OBD1_16bit RPM format"
+],
+[
+"6050",
+"10",
+"Low and High Cam Map Scalar 1x10",
+"[OBD1_8bitMBar]"
+],
+[
+"605A",
+"40",
+"A scalar? Or Multiplier? 1x40",
+"16bit format"
+],
+[
+"6082",
+"40",
+"A scalar? Or Multiplier? 1x40",
+"16bit format"
+],
+[
+"60AA",
+"200",
+"Low Cam Fuel Table",
+"Unknown Conversion Formula"
+],
+[
+"6172",
+"200",
+"High Cam Fuel Table",
+"Unknown Conversion Formula"
+],
+[
+"623A",
+"110",
+"Extra Table - no idea, simular to maps @6316 & 6384",
+"10 col x 11 row"
+],
+[
+"62A8",
+"110",
+"Extra Table - no idea, simular to maps @6316 & 6384",
+"10 col x 11 row"
+],
+[
+"6316",
+"110",
+"Extra Table - no idea, all 80s",
+"10 col x 11 row"
+],
+[
+"6384",
+"110",
+"Extra Table - no idea, all 80s",
+"10 col x 11 row"
+],
+[
+"63F8",
+"200",
+"Low Cam Ignition Table",
+"OBD1_8bit Advance"
+],
+[
+"64C0",
+"100",
+"Extra Low Cam Ignition Table",
+"10 col x 10 row"
+],
+[
+"642E",
+"100",
+"Extra Low Cam Ignition Table",
+"10 col x 10 row"
+],
+[
+"659C",
+"200",
+"High Cam Ignition Table",
+"OBD1_8bit Advance"
+],
+[
+"6664",
+"100",
+"Extra High Cam Ignition Table",
+"10 col x 10 row"
+],
+[
+"66D2",
+"100",
+"Extra High Cam Ignition Table",
+"10 col x 10 row"
+],
+[
+"681C",
+"110",
+"Extra Table - no idea, all 00s",
+"10 col x 11 row"
+],
+[
+"688A",
+"120",
+"Extra Table - no idea, all 00s",
+"10 col x 12 row"
+],
+[
+"",
+"Revision: r1.3 - 18 May 2006 - 18:59 GMT - kabuki",
+"{ Edit | Attach | History | More }",
+""
+]
+]
+},
+"P13": {
+"ram": [
+[
+"",
+"",
+"",
+""
+],
+[
+"00A4",
+"1",
+"MAP sensor",
+""
+],
+[
+"00AB",
+"1",
+"Tps Sensor",
+"OBD1_8bit TPS"
+],
+[
+"00AE",
+"2",
+"RPM in 16bit form",
+""
+],
+[
+"00D9",
+"1",
+"ECT Sensor",
+"??"
+],
+[
+"00DF",
+"1",
+"VSS Sensor",
+"km/h"
+],
+[
+"00ED",
+"1",
+"Column of table",
+"See ROM @6050 - mBar scale"
+],
+[
+"00EE",
+"1",
+"Row of low cam table",
+"See ROM @6000 - low cam RPM scale"
+],
+[
+"00EF",
+"1",
+"Row of high cam table",
+"See ROM @6028 - high cam RPM scale"
+],
+[
+"0110",
+"2",
+"CEL Word #1",
+"contains 0x0000 otherwise a bit depending on CEL"
+],
+[
+"0111",
+"2",
+"CEL Word #2",
+"contains 0x0000 otherwise a bit depending on CEL"
+],
+[
+"0113",
+"2",
+"CEL Word #3",
+"contains 0x0000 otherwise a bit depending on CEL"
+],
+[
+"0114",
+"2",
+"CEL Word #4",
+"contains 0x0000 otherwise a bit depending on CEL"
+],
+[
+"016A",
+"2",
+"Actual Rev Cut",
+"OBD1_16bit RPM"
+],
+[
+"016C",
+"2",
+"Actual Rev Resume",
+"OBD1_16bit RPM"
+],
+[
+"0179",
+"1",
+"Current RPM in 8bit form",
+""
+],
+[
+"021D.1",
+"1b",
+"VTEC Active",
+"??"
+],
+[
+"0224.0",
+"1b",
+"A/C Switch Input",
+"If pin B5 (ACS) is grounded, 0x0224.0 will read 1"
+],
+[
+"0289",
+"1",
+"RPM in 8bit form",
+""
+],
+[
+"03D0",
+"1",
+"O2 sensor",
+"???"
+],
+[
+"03D2",
+"1",
+"IAT sensor",
+"0v-5v 0x00-0xFF"
+],
+[
+"03D3",
+"1",
+"Baro Sensor",
+"0v-5v 0x00-0xFF"
+],
+[
+"03DA",
+"1",
+"ECT sensor",
+"0v-5v 0x00-0xFF"
+]
+],
+"rom": [
+[
+"0D22",
+"4",
+"Checksum Jump Instruction",
+"Change 909DF17F->03360D00 to disable checksum"
+],
+[
+"0C21",
+"2",
+"High Cam Rev Limit Reset",
+"Moved to memory here as well as the later entries"
+],
+[
+"0C26",
+"2",
+"High Cam Rev Limit Set",
+"Moved to memory here as well as the later entries"
+],
+[
+"2EAC",
+"1",
+"Speed Limiter",
+"0-255km/h (0-159MPH) FF disables speed limiter"
+],
+[
+"35CA",
+"1",
+"VTEC Coolant Temp Check",
+"(0x44 enables, 0xFF disables)"
+],
+[
+"5403",
+"2",
+"Low Cam Rev Limit Reset",
+"OBD1_16bit RPM format"
+],
+[
+"5407",
+"2",
+"Low Cam Rev Limit Set",
+"OBD1_16bit RPM format"
+],
+[
+"540B",
+"2",
+"High Cam Rev Limit Reset",
+"OBD1_16bit RPM format"
+],
+[
+"540F",
+"2",
+"High Cam Rev Limit Set",
+"OBD1_16bit RPM format"
+],
+[
+"6000",
+"40",
+"Low Cam Rev Scalar 1x40",
+"Each scalar is in OBD1_16bit RPM format"
+],
+[
+"6028",
+"40",
+"High Cam Rev Scalar 1x40",
+"Each scalar is in OBD1_16bit RPM format"
+],
+[
+"6050",
+"10",
+"Low and High Cam Map Scalar 1x10",
+"[OBD1_8bitMBar]"
+],
+[
+"605A",
+"40",
+"A scalar? Or Multiplier? 1x40",
+"16bit format"
+],
+[
+"6082",
+"40",
+"A scalar? Or Multiplier? 1x40",
+"16bit format"
+],
+[
+"60AA",
+"200",
+"Low Cam Fuel Table",
+"Unknown Conversion Formula"
+],
+[
+"6172",
+"200",
+"High Cam Fuel Table",
+"Unknown Conversion Formula"
+],
+[
+"623A",
+"110",
+"Extra Table - no idea, simular to maps @6316 & 6384",
+"10 col x 11 row"
+],
+[
+"62A8",
+"110",
+"Extra Table - no idea, simular to maps @6316 & 6384",
+"10 col x 11 row"
+],
+[
+"6316",
+"110",
+"Extra Table - no idea, all 80s",
+"10 col x 11 row"
+],
+[
+"6384",
+"110",
+"Extra Table - no idea, all 80s",
+"10 col x 11 row"
+],
+[
+"63F8",
+"200",
+"Low Cam Ignition Table",
+"OBD1_8bit Advance"
+],
+[
+"64C0",
+"100",
+"Extra Low Cam Ignition Table",
+"10 col x 10 row"
+],
+[
+"642E",
+"100",
+"Extra Low Cam Ignition Table",
+"10 col x 10 row"
+],
+[
+"659C",
+"200",
+"High Cam Ignition Table",
+"OBD1_8bit Advance"
+],
+[
+"6664",
+"100",
+"Extra High Cam Ignition Table",
+"10 col x 10 row"
+],
+[
+"66D2",
+"100",
+"Extra High Cam Ignition Table",
+"10 col x 10 row"
+],
+[
+"681C",
+"110",
+"Extra Table - no idea, all 00s",
+"10 col x 11 row"
+],
+[
+"688A",
+"120",
+"Extra Table - no idea, all 00s",
+"10 col x 12 row"
+],
+[
+"7FF1",
+"1",
+"Debug/Test mode????",
+"0xFF enables, 0x00 disables???? here"
+],
+[
+"",
+"Revision: r1.15 - 19 Sep 2006 - 17:13 GMT - carotman",
+"{ Edit | Attach | History | More }",
+""
+]
+]
+},
+"P28": {
+"ram": [
+[
+"",
+"",
+"",
+""
+],
+[
+"00BB",
+"1",
+"MAP Sensor",
+"0v-5v 0x00-0xFF"
+],
+[
+"00C4",
+"2",
+"Current RPM",
+"OBD1_16bit RPM"
+],
+[
+"00CC",
+"1",
+"VSS Sensor",
+"km/h"
+],
+[
+"00D9",
+"1",
+"ECT Sensor",
+""
+],
+[
+"00DA",
+"1",
+"O2 Sensor",
+""
+],
+[
+"0210.3",
+"1b",
+"Power Steering Pressure(PSP) switch input",
+"If pin B8 (PSP) is grounded, 0x0210.3 will read 1"
+],
+[
+"0216.4",
+"1b",
+"Vtec Enable Ram Flag",
+"Set if 60E6h is <> 00h"
+],
+[
+"0227.4",
+"1b",
+"Knock Enable Ram Flag",
+"Set if 60E7h is <> 00h"
+]
+],
+"rom": [
+[
+"0652",
+"6",
+"Injector Test Jump Routine #1/2",
+"Change to \"03 5F 06\" to disable injector test - must apply both patches"
+],
+[
+"1292",
+"1",
+"VTEC Coolant Temp Check",
+"(0x44 enables, 0xFF disables)"
+],
+[
+"1580",
+"6",
+"Injector Test Jump Routine #2/2",
+"Change to \"03 9A 15\" to disable injector test - must apply both patches"
+],
+[
+"238A",
+"6",
+"O2 Heater Jump Routine",
+"Change to \"03 C5 23\" to disable O2 heater"
+],
+[
+"2BAD",
+"6",
+"Checksum Jump Routine",
+"Change to \"03 B6 2B\" to disable (2BAD, no checksum for you ! ;)"
+],
+[
+"445C",
+"6",
+"Vtec Solenoid Check Jump Routine",
+"Change to \"03 7A 44\" to disable VTS error only (tested by dohcvtec)"
+],
+[
+"447D",
+"6",
+"Vtec Pressure Check Jump Routine",
+"Change to \"03 95 44\" to disable VTP error only - tested by Dave Blundell?"
+],
+[
+"60E6",
+"1",
+"Vtec Enable",
+"0xFF enables, Ox00 disables"
+],
+[
+"60E7",
+"1",
+"Knock Sensor Enable",
+"0xFF enables, Ox00 disables"
+],
+[
+"60E9",
+"1",
+"Barometric Sensor Enable",
+"0xFF enables, 0x00 disables, (need to verify ?)"
+],
+[
+"60F2",
+"1",
+"ELD Sensor Enable",
+"0xFF enables, 0x00 disables"
+],
+[
+"60FA",
+"1",
+"Vtec VSS Check",
+"(0x00 enables, Ox FF? disables) More info: Disable Vtec VSSCheck P28"
+],
+[
+"60FB",
+"1",
+"Debug Mode",
+"(0xFF enables, 0x00 disables)"
+],
+[
+"6542",
+"1",
+"Vtec Crossover",
+"location 6543h seems like the only one to change crossover though"
+],
+[
+"6543",
+"1",
+"Vtec Crossover",
+"formula seems to be OBD1_8bit Low Cam RPM"
+],
+[
+"6544",
+"1",
+"Vtec Crossover",
+"location 6543h seems like the only one to change crossover though"
+],
+[
+"6545",
+"1",
+"Vtec Crossover",
+"location 6543h seems like the only one to change crossover though"
+],
+[
+"6546",
+"1",
+"Vtec Crossover",
+"location 6543h seems like the only one to change crossover though"
+],
+[
+"6547",
+"1",
+"Vtec Crossover",
+"location 6543h seems like the only one to change crossover though"
+],
+[
+"6548",
+"1",
+"Vtec Crossover",
+"location 6543h seems like the only one to change crossover though"
+],
+[
+"6549",
+"1",
+"Vtec Crossover",
+"location 6543h seems like the only one to change crossover though"
+],
+[
+"7000",
+"10",
+"Low Cam mBar Scale",
+""
+],
+[
+"700A",
+"10",
+"High Cam mBar Scale",
+""
+],
+[
+"7014",
+"20",
+"Low Cam Rpm Scale",
+""
+],
+[
+"7028",
+"20",
+"High Cam Rpm Scale",
+""
+],
+[
+"7050-7117",
+"200",
+"Low Cam Fuel Table",
+"Taken from Gimpy Accord?'s Spreadsheet"
+],
+[
+"7118-7121",
+"10",
+"Low Cam Fuel Coeff",
+"Taken from Gimpy Accord?'s Spreadsheet"
+],
+[
+"7122-71E9",
+"200",
+"High Cam Fuel Table",
+"Taken from Gimpy Accord?'s Spreadsheet"
+],
+[
+"71EA-71F3",
+"10",
+"High Cam Fuel Coeff",
+"Taken from Gimpy Accord?'s Spreadsheet"
+],
+[
+"72E4-73AB",
+"200",
+"Low Cam Timing Table",
+"Taken from Gimpy Accord?'s Spreadsheet"
+],
+[
+"73AC-7473",
+"200",
+"High Cam Timing Table",
+"Taken from Gimpy Accord?'s Spreadsheet"
+],
+[
+"7550-7617",
+"200",
+"Low Cam Target Lambda Table",
+"Anton"
+],
+[
+"7618-76DF",
+"200",
+"High Cam Target Lambda Table",
+"Anton"
+],
+[
+"",
+"Revision: r1.8 - 26 Jul 2005 - 21:54 GMT - -anton-",
+"{ Edit | Attach | History | More }",
+""
+]
+]
+},
+"P30": {
+"ram": [
+[
+"",
+"",
+"",
+""
+],
+[
+"00A3",
+"1",
+"MAP sensor",
+"0v-5v 0x00-0xFF"
+],
+[
+"00A4",
+"1",
+"PA sensor",
+"0v-5v 0x00-0xFF"
+],
+[
+"00A5",
+"1",
+"Previous MAP",
+""
+],
+[
+"00A6",
+"1",
+"PA-MAP",
+""
+],
+[
+"00A7",
+"1",
+"MAP Value",
+"Used for MAP scalar lookup"
+],
+[
+"00A8",
+"1",
+"MAP Vector Magnitude",
+""
+],
+[
+"00A9",
+"1",
+"Long MAP Vector Magnitude",
+""
+],
+[
+"00AB",
+"1",
+"Previous Rpm",
+"OBD1_8bit Low Cam RPM"
+],
+[
+"00AC",
+"2",
+"Current RPM",
+"OBD1_16bit RPM"
+],
+[
+"00AE",
+"1",
+"?????????",
+"import MYN rom"
+],
+[
+"00B4",
+"1",
+"VSS Sensor",
+"km/h"
+],
+[
+"00B8",
+"1",
+"Current TPS",
+""
+],
+[
+"00BA",
+"1",
+"Previous TPS",
+""
+],
+[
+"00BC",
+"1",
+"Scaled TPS",
+"0x00h-0x3fh => 0x00h-0xFF"
+],
+[
+"00BD",
+"1",
+"TPS Vector Magnitude",
+""
+],
+[
+"00BE",
+"1",
+"Long TPS Vector Magnitude",
+""
+],
+[
+"00C0",
+"1",
+"gradual changing IAT value",
+"0v-5v 0x00-0xFF"
+],
+[
+"00C1",
+"1",
+"ECT Sensor",
+"import MYN rom"
+],
+[
+"00C2",
+"1",
+"o2 sensor",
+"not sure"
+],
+[
+"00C3",
+"1",
+"IACV",
+"0v-5v 0x00-0xFF"
+],
+[
+"00C4",
+"1",
+"ELD",
+"0v-5v 0x00-0xFF"
+],
+[
+"0111.1",
+"1b",
+"VTEC solenoid feedback",
+"used to indicate if the vtec solenoid is open - 0211h copied -> 0111h @2587h"
+],
+[
+"0123.3",
+"1b",
+"overheat indicator",
+"1 if IAT > 150*F, 0 otherwise (@14fe)"
+],
+[
+"0112",
+"2",
+"CEL Word #1 byte #1",
+"contains 0x0000 otherwise a bit depending on CEL, copied from 0212 around 5262"
+],
+[
+"0113",
+"1",
+"CEL Word #1 byte #2",
+"contains 0x0000 otherwise a bit depending on CEL"
+],
+[
+"0114",
+"2",
+"CEL Word #2 byte #1",
+"contains 0x0000 otherwise a bit depending on CEL, copied from 0214 around 5262"
+],
+[
+"0115",
+"1",
+"CEL Word #2 byte #2",
+"contains 0x0000 otherwise a bit depending on CEL"
+],
+[
+"0116",
+"2",
+"Status word (??)",
+"contains various settings - copied from 0216 around 5262"
+],
+[
+"0116.2",
+"1b",
+"Speed limiter config bit (600B/6013)",
+"around 55cf"
+],
+[
+"0116.3",
+"1b",
+"Auto/Manual Jumper Setting Result",
+"1 = Automatic, 0 = Manual"
+],
+[
+"0118",
+"2",
+"Status word (??)",
+"contains various settings - copied from 0218 around 5262"
+],
+[
+"011F.1",
+"1b",
+"VTEC flag active",
+"used for which tables to index"
+],
+[
+"011F.2",
+"1b",
+"VTEC LINE active",
+"used to indicate if P1.0 line is hot"
+],
+[
+"0128.0",
+"1b",
+"VTEC VSS active",
+"1 if VTEC VSS check passed, 0 otherwise"
+],
+[
+"012C",
+"1",
+"Current MAP Value",
+""
+],
+[
+"012D",
+"1",
+"Current RPM 8Bit",
+"Used to compare VTEC value with"
+],
+[
+"0180",
+"2",
+"Actual Rev Cut",
+"OBD1_16bit RPM"
+],
+[
+"0182",
+"2",
+"Actual Rev Resume",
+""
+],
+[
+"0192",
+"1",
+"VTEC Indictor",
+"Extra VTEC checks"
+],
+[
+"01A4",
+"1",
+"VTEC force OFF indicator",
+"Extra VTEC checks"
+],
+[
+"01A5",
+"1",
+"VTEC force ON indicator",
+"Extra VTEC checks"
+],
+[
+"01D2",
+"1",
+"Column of table",
+"See ROM @7000 - mBar scale"
+],
+[
+"01D8",
+"1",
+"Row of low cam table",
+"See ROM @700A - low cam RPM scale"
+],
+[
+"01D9",
+"1",
+"Row of high cam table",
+"See ROM @701E - high cam RPM scale"
+],
+[
+"0210.3",
+"1b",
+"Power Steering Pressure Switch Input",
+"If pin B8 (PSP) is grounded, 0x0210.3 will read 1"
+],
+[
+"0210.5",
+"1b",
+"VTEC Solenoid Feedback",
+"If pin A4 (VTS) is powered, 0x0210.5 will read 1"
+],
+[
+"0210.7",
+"1b",
+"Service Connector Switch",
+"If pin D4 (SCS) is grounded, 0x0210.7 will read 1"
+],
+[
+"0211.0",
+"1b",
+"Starter Signal",
+"If pin B9 (STRT) is powered, 0x0211.0 will read 1"
+],
+[
+"0211.1",
+"1b",
+"Vtec Pressure Switch",
+"If pin D6 (VTP) is grounded, 0x0211.1 will read 0"
+],
+[
+"0211.2",
+"1b",
+"A/C Switch Input",
+"If pin B5 (ACS) is grounded, 0x0211.2 will read 1"
+],
+[
+"0211.4",
+"1b",
+"Brake Switch",
+"If pin D2 (BKSW) is powered, 0x0211.4 will read 1"
+],
+[
+"0211.5",
+"1b",
+"A/T Gear Position Input",
+"If pin B7 (ATP) is grounded, 0x0211.5 will read 1"
+],
+[
+"0216.2",
+"1b",
+"Speed limiter config bit (600B/6013)",
+"around 55cf"
+],
+[
+"0216.3",
+"1b",
+"Auto trans RAM Flag (?)",
+"Set if 6012h is <> 00h AND 600f/6011"
+],
+[
+"0216.4",
+"1b",
+"Vtec Enable Ram Flag",
+"Set if 6001h is <> 00h"
+],
+[
+"0216.6",
+"1b",
+"O2 Heater Enable Ram Flag",
+"Set if 6003h is <> 00h"
+],
+[
+"0218",
+"1b",
+"Status Bits",
+"TPS Related"
+],
+[
+"0219.1",
+"1b",
+"ELD ??",
+"Set if 6005h <> 00h"
+],
+[
+"021A.2",
+"1b",
+"ECT v OBD1_16bitRPM",
+"1 = RPM > Threshold, 0 otherwise"
+],
+[
+"021A.3",
+"1b",
+"VSS activity indicator",
+"1 if VSS > 5kph, 0 otherwise"
+],
+[
+"021B.1",
+"1b",
+"TPS Vector Direction",
+"1 = Up, 0 = Down"
+],
+[
+"021B.2",
+"1b",
+"Long TPS Vector Direction",
+"1 = Up, 0 = Down"
+],
+[
+"021B.3",
+"1b",
+"TPS Tip-in Indicator",
+"1 = Tip-in, 0 otherwise"
+],
+[
+"021B.4",
+"1b",
+"MAP Vector Direction",
+"1 = Up, 0 = Down"
+],
+[
+"021B.5",
+"1b",
+"Long MAP Vector Direction",
+"1 = Up, 0 = Down"
+],
+[
+"0220.0",
+"1b",
+"A/C Clutch Relay Output",
+"If P0.0 (0x0220.0) set to 0, pin A15 (ACC) is pulled to ground"
+],
+[
+"0220.1",
+"1b",
+"Purge Canister Switch Output",
+"If P0.1 (0x0220.1) set to 0, pin A20 (PCS) is pulled to ground"
+],
+[
+"0220.2",
+"1b",
+"Alternator Control Output",
+"If P0.2 (0x0220.2) set to 1, pin A16 (ALTC) is pulled to ground"
+],
+[
+"0220.3",
+"1b",
+"Fan Switch Output",
+"If P0.3 (0x0220.3) set to 0, pin 12 (FANC) is pulled to gorund"
+],
+[
+"0228.1",
+"1b",
+"A/T Lockup Solenoid Output",
+"If P2.1 (0x0228.1) set to 0, pin A19 (FAS) is pulled to ground, NOT TESTED PLEASE VERIFY"
+],
+[
+"0222.1",
+"1b",
+"Vtec Solenoid Output",
+"If P1.1 (0x0222.1) set to 0, pin A4 (VTS) is pulled to ground"
+],
+[
+"0224.0",
+"1b",
+"? Output",
+"If 0x0224.0 set to 0, some output is pulled to ground"
+],
+[
+"0227.4",
+"1b",
+"PA sensor Enable Ram Flag",
+"Set if 6004h is <> 00h"
+],
+[
+"0227.6",
+"1b",
+"Knock Enable Ram Flag",
+"Set if 6002h is <> 00h"
+],
+[
+"0235",
+"1",
+"Current MAP",
+"one of many MAP values"
+],
+[
+"0236",
+"1",
+"Current Rpm 8bit",
+"one of many 8bit RPM values"
+],
+[
+"024f",
+"1",
+"Current gear",
+"(~3ed4)"
+],
+[
+"0250",
+"1",
+"Current gear correction",
+"(~3ed4)"
+],
+[
+"0392",
+"1",
+"TPS Sensor",
+"OBD1_8bit TPS"
+],
+[
+"03BE",
+"1",
+"O2 sensor",
+"???"
+],
+[
+"03BF",
+"?",
+"Multiplexed A/D Input",
+"Stored result of configuration jumpers (resistors) R15 and R6, need to verify ? more info here"
+],
+[
+"03C0",
+"1",
+"IAT sensor",
+"0v-5v 0x00-0xFF"
+],
+[
+"03C1",
+"1",
+"Baro Sensor",
+"0v-5v 0x00-0xFF"
+],
+[
+"03C2",
+"1",
+"Unused analog input",
+"0v-5v 0x00-0xFF"
+],
+[
+"03C5",
+"1",
+"IACV",
+"0v-5v 0x00-0xFF"
+],
+[
+"03C6",
+"1",
+"ELD",
+"0v-5v 0x00-0xFF"
+],
+[
+"03C8",
+"1",
+"ECT sensor",
+"0v-5v 0x00-0xFF"
+]
+],
+"rom": [
+[
+"0652",
+"3",
+"Injector test bypass #1",
+"Change to J label_065F(03 5F 06)"
+],
+[
+"11B6",
+"1",
+"VTP/VTS error removal",
+"Change to 30"
+],
+[
+"11CA",
+"1",
+"VTEC Coolant Temp Check",
+"(0x44 enables, 0xFF disables)"
+],
+[
+"1580",
+"3",
+"Injector test bypass #2",
+"Change to J label_159A(03 9A 15)"
+],
+[
+"1831",
+"1",
+"Speed limiter Value",
+"B9 is 180 km/h (115mph); FE is 254 km/h (158 mph)"
+],
+[
+"1832",
+"2",
+"Speed Limiter Jump Routine",
+"Change from jge label_something (CD 0A) to two NOPs (00 00) to disable speed limiter"
+],
+[
+"208D",
+"3",
+"O2 heater disable",
+"Change to J label_20C7(03 C7 20)"
+],
+[
+"2855",
+"2",
+"Checksum Jump Instruction",
+"Change JEQ 2867 (C9 10) to SJ 2867 (CB 10) to disable checksum"
+],
+[
+"2B75",
+"2",
+"Target Idle RPM",
+"This is a Little Endian OBD1_16bit RPM ''untested''"
+],
+[
+"3C6E",
+"2",
+"IAC Jump Instruction",
+"Change JEQ 3C71 (C9 01) to JEQ 3C70 (C9 00) to disable IAC error"
+],
+[
+"3D06",
+"2",
+"VTP/VTS error removale",
+"Change to CB1C"
+],
+[
+"3D27",
+"2",
+"VTP/VTS error removale",
+"Change to CB16"
+],
+[
+"6001",
+"1",
+"Vtec enable",
+"0xFF enables, 0x00 disables"
+],
+[
+"6002",
+"1",
+"Knock Sensor Enable",
+"0xFF enables, 0x00 disables"
+],
+[
+"6003",
+"1",
+"Oxygen heater Sensor",
+"0xFF enables, 0x00 disables"
+],
+[
+"6004",
+"1",
+"Barometric Sensor Enable",
+"0xFF enables, 0x00 disables"
+],
+[
+"6005",
+"1",
+"Oxygen Sensor",
+"0xFF enables, 0x00 disables"
+],
+[
+"6006",
+"1",
+"Injector Test",
+"0xFF disables, 0x00 enables"
+],
+[
+"6009",
+"1",
+"EGR System",
+"0xFF enables, 0x00 disables"
+],
+[
+"600B",
+"1",
+"Speed limiter - normal mode",
+"0x00 enables, 0xFF disables"
+],
+[
+"6010",
+"1",
+"Vtec VSS check",
+"0x00 enables, 0xFF disables"
+],
+[
+"6011",
+"1",
+"Debug/Test mode",
+"0xFF enables, 0x00 disables, has a lot of effects - more info hinted at here"
+],
+[
+"6012",
+"2",
+"Auto/Manual Enable",
+"(no idea) lots of good stuff in this thread needs to be deciphered here"
+],
+[
+"6013",
+"1",
+"Speed Limiter Setting for debug mode",
+"0x00 disables, 0xFF enables"
+],
+[
+"6375",
+"2",
+"Low Cam Rev Limit Reset",
+"OBD1_16bit RPM format"
+],
+[
+"637B",
+"2",
+"Low Cam Rev Limit Set",
+""
+],
+[
+"6381",
+"2",
+"High Cam Rev Limit Reset",
+""
+],
+[
+"6387",
+"2",
+"High Cam Rev Limit Set",
+""
+],
+[
+"6432",
+"2",
+"VTEC Point #1",
+"VTEC Crossover RPM #1 Two OBD1_8bit Low Cam RPM values - first is reset, second is set."
+],
+[
+"6434",
+"2",
+"VTEC Point #2",
+"VTEC Crossover RPM #2"
+],
+[
+"6436",
+"2",
+"VTEC Point #3",
+"VTEC Crossover RPM #3"
+],
+[
+"6438",
+"2",
+"VTEC Point #4",
+"VTEC Crossover RPM #4"
+],
+[
+"6988",
+"47",
+"Unkown table",
+"has something to do with IACV pulse"
+],
+[
+"7000",
+"10",
+"mBar Scale",
+"mBar scale row - OBD1_8bit MBar"
+],
+[
+"700A",
+"20",
+"Low Cam RPM Scale",
+"Low cam RPM scale row - OBD1_8bit Low Cam RPM values"
+],
+[
+"701E",
+"20",
+"High RPM Scale",
+"High RPM scale row - OBD1_8bit High Cam RPM values"
+],
+[
+"7032",
+"200",
+"Low Cam Fuel Table",
+"10 col x 20 row - OBD1_8bit Fuel ''v'' values"
+],
+[
+"70FA",
+"10",
+"Low Cam Fuel Coeff",
+"10 col x 1 row - OBD1_8bit Fuel ''m'' values"
+],
+[
+"7104",
+"200",
+"High Cam Fuel Table",
+"10 col x 20 row"
+],
+[
+"71CC",
+"10",
+"High Cam Fuel Coeff",
+"10 col x 1 row"
+],
+[
+"71D6",
+"100",
+"Extra Fuel Table LIMP MODE",
+"10 col x 10 row"
+],
+[
+"7244",
+"10",
+"Extra Fuel Coeff",
+"10 col x 1 row"
+],
+[
+"724E",
+"200",
+"Low Cam Ignition Table",
+"10 col x 20 row - OBD1_8bit Advance values"
+],
+[
+"7316",
+"200",
+"High Cam Ignition Table",
+"10 col x 20 row"
+],
+[
+"73DE",
+"100",
+"Extra Ignition Table LIMP MODE",
+"10 col x 10 row"
+],
+[
+"744C",
+"200",
+"Low Cam Table - CLOSE LOOP (target lambda)",
+"10 col x 20 row"
+],
+[
+"7514",
+"200",
+"High Cam Table - CLOSE LOOP (target lambda)",
+"10 col x 20 row"
+],
+[
+"75DC",
+"100",
+"Extra Table - no idea, all 00s",
+"10 col x 10 row"
+],
+[
+"",
+"Revision: r1.27 - 23 Mar 2007 - 11:36 GMT - johncui",
+"{ Edit | Attach | History | More }",
+""
+]
+]
+},
+"P72": {
+"ram": [
+[
+"",
+"",
+"",
+""
+],
+[
+"00bb",
+"1",
+"raw MAP",
+"set at 0844"
+],
+[
+"00bf",
+"1",
+"adjusted MAP",
+"more info..."
+],
+[
+"00C3",
+"1",
+"Current RPM",
+"also copied to 236h (look at 0816h)"
+],
+[
+"00C4",
+"2",
+"Current RPM",
+""
+],
+[
+"00CC",
+"1",
+"VSS Sensor",
+"km/h"
+],
+[
+"00D1",
+"1",
+"Current TPS",
+"Throttle Position (see Tps Sensor)"
+],
+[
+"00D4",
+"1",
+"TP Sensor",
+""
+],
+[
+"00D5",
+"1",
+"TPS Delta",
+""
+],
+[
+"00D7",
+"1",
+"Input into ADCR5",
+"not connected to a sensor on USDM P72"
+],
+[
+"00D8",
+"1",
+"IAT Sensor",
+""
+],
+[
+"00D9",
+"1",
+"ECT Sensor",
+""
+],
+[
+"00DA",
+"1",
+"O2 Sensor",
+""
+],
+[
+"011a",
+"1",
+"CEL byte 1",
+""
+],
+[
+"011b",
+"1",
+"CEL byte 2",
+""
+],
+[
+"011c",
+"1",
+"CEL byte 3",
+""
+],
+[
+"011d",
+"1",
+"CEL byte 4",
+""
+],
+[
+"011E.3",
+"1b",
+"Auto/Manual config bit",
+""
+],
+[
+"0127.1",
+"1b",
+"VTEC bit",
+""
+],
+[
+"0131.0",
+"1b",
+"set if speed > 15 kph, cleared if speed < 10 kph",
+"used to determine if VTEC should be on"
+],
+[
+"0131.1",
+"1b",
+"set when RPM is above VTEC switchover RPM",
+"has hysteresis, related to VTEC logic"
+],
+[
+"0131.2",
+"1b",
+"set when RPM is above some level",
+"has hysteresis, related to VTEC logic"
+],
+[
+"0131.6",
+"1b",
+"similar to 0131.2, but at a different level",
+"not related to VTEC logic"
+],
+[
+"0131.7",
+"1b",
+"similar to 0131.6, but looks at MAP, not RPM",
+"not related to VTEC logic"
+],
+[
+"0192",
+"",
+"Rev cut limit",
+""
+],
+[
+"0194",
+"",
+"Rev resume limit",
+""
+],
+[
+"01D2",
+"1",
+"Column of Fuel/Ignition Map",
+""
+],
+[
+"01D8",
+"1",
+"Low Cam Row",
+""
+],
+[
+"01D9",
+"1",
+"High Cam Row",
+""
+],
+[
+"0210.3",
+"1b",
+"Power Steering Pressure(PSP) switch input",
+"If pin B8 (PSP) is grounded, 0x0210.3 will read 0 else it will read 1"
+],
+[
+"0211.2",
+"1b",
+"AC switch",
+"more info..."
+],
+[
+"0212.2",
+"1b",
+"Indicates MAP problem",
+""
+],
+[
+"0212.4",
+"1b",
+"Indicates other MAP problem",
+""
+],
+[
+"0212.6",
+"1b",
+"Indicates TPS problem",
+""
+],
+[
+"0216.4",
+"1b",
+"Vtec Enable Flag",
+""
+],
+[
+"0216.6",
+"1b",
+"Holds 02 Sensor Heater Enable Flag",
+""
+],
+[
+"0219.3",
+"1b",
+"?????????",
+""
+],
+[
+"0227.4",
+"1b",
+"PA Sensor Enable Flag",
+""
+],
+[
+"0227.6",
+"1b",
+"Knock Sensor Enable Flag",
+""
+],
+[
+"022d.1",
+"1b",
+"VTEC VSS Check Enable Flag",
+""
+],
+[
+"0236",
+"1",
+"Current RPM in 8bit form (IAB Control @ 4393h routine)",
+""
+],
+[
+"0244",
+"1",
+"Knock Retard",
+""
+],
+[
+"0246",
+"1",
+"Ignition Advance",
+""
+],
+[
+"0257",
+"1",
+"controls ADC MUX Channel",
+"0 thru 7"
+],
+[
+"025A",
+"2",
+"Current target idle RPM",
+"function of ECT and tbl_5ba7"
+],
+[
+"0356.1",
+"1b",
+"Serial comm mode",
+"1 for 9470 UART mode, 0 for 62500 9-bit mode"
+],
+[
+"03A0",
+"2",
+"Injector Duration",
+""
+],
+[
+"03CD",
+"1",
+"BARO Sensor",
+""
+],
+[
+"03D2",
+"1",
+"ELD?",
+"(ADC input 1)"
+],
+[
+"0f00",
+"1",
+"82C55 Port A",
+"inputs"
+],
+[
+"1f00",
+"1",
+"82C55 Port B",
+"outputs"
+],
+[
+"2f00",
+"1",
+"82C55 Port C",
+"outputs"
+],
+[
+"3f00",
+"1",
+"82C55 Command Register",
+""
+],
+[
+"4700",
+"1",
+"memory-mapped digital inputs",
+"bit values modified and copied to 0119 and 0211, includes feedback from A/C switch, VTEC solenoids and others"
+],
+[
+"P0.0",
+"1b",
+"A/C Clutch Output",
+""
+],
+[
+"P0.1",
+"1b",
+"Purge Canister Output",
+""
+],
+[
+"P0.5",
+"1b",
+"IAB Output",
+"previously thought to be P4.3"
+],
+[
+"P1.0",
+"1b",
+"Left VTEC Transistor Output (IC14)",
+""
+],
+[
+"P1.1",
+"1b",
+"Right VTEC Transistor Output (IC13)",
+""
+]
+],
+"rom": [
+[
+"0630",
+"3",
+"Injector test bypass #1",
+"Disable J label_063D(checked)03 3D 06"
+],
+[
+"0B85",
+"2",
+"Low Speed Ignition Map Config, Column Size",
+"more info..."
+],
+[
+"0B87",
+"2",
+"Low Speed Ignition Map Config, Row Size",
+"more info..."
+],
+[
+"0B95",
+"3",
+"Low Speed Ignition Map at this jump",
+"more info..."
+],
+[
+"0BA1",
+"2",
+"High Speed Ignition Map Config, Row Size",
+"more info..."
+],
+[
+"0BA9",
+"2",
+"High Speed Ignition Map at this jump",
+"more info..."
+],
+[
+"11BA",
+"1",
+"VTEC On/Off Logic",
+""
+],
+[
+"120E",
+"1",
+"VTEC Coolant Temp Check",
+"(enable=44/disable=FF)"
+],
+[
+"1520",
+"3",
+"Injector test bypass #2",
+"Disable J label_153A(ckecked)03 3A 15"
+],
+[
+"2315",
+"3",
+"O2 Heater Jump Routine",
+"Change to \"03 50 23\" to disable O2 heater"
+],
+[
+"2D43",
+"2",
+"Rolling Target Idle",
+"RPM = 1875000/(word at 0x2D43)"
+],
+[
+"2D58",
+"2",
+"Cold Target Idle",
+"RPM = 1875000/(word at 0x2D58)"
+],
+[
+"2D81",
+"2",
+"Warm Target Idle",
+"RPM = 1875000/(word at 0x2D81)"
+],
+[
+"3BE1",
+"3",
+"VTP Sensor Disable",
+"Change to \"03 FF 3B\" to disable VTP sensor check (tested!)"
+],
+[
+"43A2",
+"1",
+"IAB on",
+"IAB open 8bit RPM (byte at 0x43A2)"
+],
+[
+"439D",
+"1",
+"IAB off",
+"IAB close 8bit RPM (byte at 0x439D)"
+],
+[
+"5466",
+"1",
+"Vtec Enable",
+"(enable=FF/disable=00)(Needs Testing?)"
+],
+[
+"5467",
+"1",
+"Knock Sensor",
+"(enable=FF/disable=00)"
+],
+[
+"5468",
+"1",
+"O2 Heater",
+"(enable=FF/disable=00)(Needs Testing?)"
+],
+[
+"5469",
+"1",
+"PA Sensor",
+"(enable=FF/disable=00)"
+],
+[
+"546D",
+"1",
+"maybe injector test?",
+""
+],
+[
+"547D",
+"1",
+"VTEC VSS Check",
+"(enable=00/disable=FF) More info: Disable Vtec VSSCheck P72"
+],
+[
+"547E",
+"1",
+"Debug Mode",
+"(0xFF enables, 0x00 disables) More info: P72 Debug Mode"
+],
+[
+"5488",
+"1",
+"Serial Mode",
+"(FFh Enables UART Norm 9470bps)"
+],
+[
+"5489",
+"1",
+"Iab control",
+"(0xFF enables, 0x00 disables)"
+],
+[
+"58DA",
+"1",
+"Rev Resume #1",
+"RPM = 1875000/(byte at this address)"
+],
+[
+"58E0",
+"1",
+"Rev Cut #1",
+""
+],
+[
+"58E6",
+"1",
+"Rev Resume #2",
+""
+],
+[
+"58EC",
+"1",
+"Rev Cut #2",
+"i think the following 4 points are wrong"
+],
+[
+"595A",
+"2",
+"Rev Limit #1",
+"more info..."
+],
+[
+"5960",
+"2",
+"Rev Limit #2",
+""
+],
+[
+"5966",
+"2",
+"Rev Limit #3",
+""
+],
+[
+"596C",
+"2",
+"Rev Limit #4",
+""
+],
+[
+"59A0",
+"",
+"Vtec",
+"auto (?)"
+],
+[
+"59A2",
+"",
+"Vtec",
+"manual (?)"
+],
+[
+"5BA7",
+"",
+"Idle",
+"Lookup table for 16-bit target idle RPM as a function of ECT"
+],
+[
+"6059",
+"",
+"Serial Comm",
+"Lookup table for RAM addresses that can be accessed using 9470 UART mode"
+],
+[
+"7C9A",
+"",
+"Low Fuel (10x20)",
+"more info..."
+],
+[
+"7D6C",
+"",
+"High Fuel (10x15)",
+""
+],
+[
+"7E0C",
+"",
+"Low Timing (10x20)",
+""
+],
+[
+"7ED4",
+"",
+"High Timing (10X15)",
+""
+],
+[
+"7C4A",
+"",
+"MAP sensor scalers",
+"for fuel"
+],
+[
+"7C54",
+"",
+"MAP sensor scalers",
+"for ignition"
+],
+[
+"7C5E",
+"",
+"MAP sensor scalers",
+"for lambda table"
+],
+[
+"7C68",
+"",
+"Rev scalers",
+"low cam fuel/ignition"
+],
+[
+"7C7C",
+"",
+"Rev scalers",
+"high cam fuel/ignition"
+],
+[
+"7C8B",
+"",
+"Rev scalers",
+"lambda table"
+],
+[
+"7C9A",
+"",
+"Fuel map",
+"low cam"
+],
+[
+"7D6C",
+"",
+"Fuel map",
+"high cam"
+],
+[
+"7E0C",
+"",
+"Ignition map",
+"low cam"
+],
+[
+"7ED4",
+"",
+"Ignition map",
+"high cam"
+],
+[
+"7F6A",
+"",
+"Lambda map",
+""
+],
+[
+"",
+"Revision: r1.18 - 02 Apr 2006 - 02:18 GMT - 91crxsi",
+"{ Edit | Attach | History | More }",
+""
+]
+]
+}
+}

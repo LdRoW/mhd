@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Formulas · mhd</title><link rel="stylesheet" href="assets/style.css"></head><body><main><h1>Formulas</h1>
+<p class="lead">The conversions and maths the ECU and the tuning tools use. Each block is a small lab: change an input, see the outputs, and watch a sweep table (and a chart) change around it. The numbers come from the stock HTS 1.15 calibration.</p>
+<div class="calc" id="selftest"><h4>Self-test <span id="st-badge" class="testbadge"></span></h4>
+<p class="src" style="margin:0 0 .4rem">The formula library (<code>assets/formulas-lib.js</code>) is checked against values documented for the stock ROM: rpm byte table, 14.2 V = 0x93, Q15 0.95 = 0x7999, dead time 467 µs at 14.2 V, and more.</p>
+<details><summary>show all checks</summary><div class="out" id="st-list" style="font-size:.8rem"></div></details></div>
+
+<h2>Sensor bytes</h2>
+<p>Everything arrives as an 8-bit A/D byte (0..255 = 0..5 V). What it means depends on the sensor.</p>
+<div class="eq">volts = byte × 5 / 255<br>MAP  kPa = byte × 0.72941 − 7        (mbar = byte × 7.294 − 70)<br>TPS  % = (byte − 25) / 2.04           (byte = 2.04 × % + 25)<br>battery V = 26 × byte / 270           (byte = 270 × V / 26)<br>ignition (HTS)  deg = byte / 4 − 6    (byte = (deg + 6) × 4)<br>delays  ms = byte × 10</div>
+<p>ECT and IAT go through a 256-entry thermistor table (the stock P28 curve) and are not a formula; a lower byte is hotter.</p>
+<div class="calc"><h4>Decode a byte</h4>
+<div class="row"><div><label>A/D byte (0–255)<input id="s-b" type="number" min="0" max="255" value="128"></label>
+<label>sweep step<select id="s-step"><option>1</option><option selected>8</option><option>32</option></select></label>
+<div class="out" id="s-out"></div></div><div id="s-tab"></div></div></div>
+<div class="calc"><h4>Encode a physical value</h4>
+<label>MAP kPa<input id="e-kpa" type="number" value="100"></label><label>TPS %<input id="e-tps" type="number" value="28"></label>
+<label>battery V<input id="e-v" type="number" step="0.1" value="14.2"></label><label>ignition °<input id="e-ign" type="number" step="0.25" value="30"></label>
+<div class="out" id="e-out"></div></div>
+
+<h2>RPM</h2>
+<p>Two encodings exist. The <b>period word</b> is the crank period in timer counts and is what the datalog sends; the <b>rpm byte</b> is a one-byte floating-point style value used for thresholds.</p>
+<div class="eq">period word = 1 875 000 / rpm              (rpm clamped to 300..12000)<br>rpm byte:  e = byte div 64,  m = byte mod 64<br>           rpm = round( 2^e × (500 + 7.8125 × m) / 25 ) × 25</div>
+<p>Examples: 0x00 = 500, 0x3F = 1000, 0x80 = 2000, 0xC0 = 4000, 0xD8 = 5500, 0xDB = 5700, 0xFF = 7950. Each step of the byte is 25 rpm at the bottom of an exponent range and grows to 200 rpm at the top, so high thresholds are coarse.</p>
+<div class="calc"><h4>RPM codecs</h4>
+<label>rpm<input id="r-rpm" type="number" value="5700"></label><label>period word (hex)<input id="r-per"></label><label>rpm byte (hex)<input id="r-byte"></label>
+<div class="row"><div class="out" id="r-out"></div><div id="r-tab"></div><div id="r-chart"></div></div></div>
+
+<h2>Injector dead time and pulse</h2>
+<p>The injector takes longer to open on a weak battery, so a voltage-dependent <b>offset</b> is added to the pulse. HTS stores it as 7 columns of (battery byte, offset in 3.2 µs counts) (<code>InjectorIndex</code>, <code>0x6442</code>) and interpolates between them.</p>
+<table><tr><th>Byte</th><th>0xFF</th><th>0xA6</th><th>0x93</th><th>0x7D</th><th>0x67</th><th>0x54</th></tr>
+<tr><th>Volts</th><td>24.6</td><td>16.0</td><td>14.2</td><td>12.0</td><td>9.9</td><td>8.1</td></tr>
+<tr><th>Counts</th><td>99</td><td>103</td><td>146</td><td>193</td><td>340</td><td>640</td></tr>
+<tr><th>µs</th><td>317</td><td>330</td><td>467</td><td>618</td><td>1088</td><td>2048</td></tr></table>
+<div class="eq">pulse = INJ_MULT × ( map_value × OverallFT + corrections ) + offset(battery)<br>duty % = pulse / (120 000 / rpm) × 100          (one pulse per injector every two crank turns)</div>
+<ul><li><code>INJ_MULT</code> (0x6101) scales the whole fuel part, <i>after</i> every correction, but <b>not</b> the dead-time offset.</li>
+<li><code>OverallFT</code> (0x610B) scales the map value <i>before</i> the other terms are added.</li></ul>
+<div class="calc"><h4>Pulse lab</h4>
+<label>map value (µs)<input id="p-base" type="number" value="3000"></label><label>OverallFT (×)<input id="p-over" type="number" step="0.01" value="1"></label>
+<label>corrections (µs)<input id="p-corr" type="number" value="0"></label><label>INJ_MULT (×)<input id="p-mult" type="number" step="0.01" value="1"></label>
+<label>battery (V)<input id="p-v" type="number" step="0.1" value="14.2"></label><label>rpm<input id="p-rpm" type="number" value="3000"></label>
+<div class="row"><div class="out" id="p-out"></div><div id="p-tab"></div><div id="p-chart"></div></div></div>
+
+<h2>Changing injector size</h2>
+<div class="eq">INJ_MULT = old_cc / new_cc                      stored as Q15 at 0x6101<br>cranking and tip-in trim = −trunc((1 − old/new) × 100) %   (BMTune offers to write this, because the dead time is not scaled)<br>flow at a new fuel pressure ∝ sqrt(P_new / P_old)</div>
+<div class="note">Displacement has <b>no</b> ROM variable in BMTune; its "overall fuel trim" dialog is only a calculator for <code>OverallFT</code>. Its displacement branch uses a square root of the ratio (a linear ratio would be the physical choice) and, in the decompiled build, cannot run from the dialog at all.</div>
+<div class="calc"><h4>Injector swap</h4>
+<label>old cc/min<input id="i-old" type="number" value="240"></label><label>new cc/min<input id="i-new" type="number" value="440"></label>
+<label>old psi<input id="i-po" type="number" value="45"></label><label>new psi<input id="i-pn" type="number" value="45"></label>
+<div class="row"><div class="out" id="i-out"></div><div id="i-tab"></div></div></div>
+
+<h2>Q15 multipliers</h2>
+<p>Fuel corrections are stored as 16-bit words with 0x8000 = 1.00; table cells that are bytes use 0x80 = 1.00. BMTune writes <code>(long)(32768 × x)</code>, a <b>truncation</b>, which is why 0.95 is stored as 0x7999 and not 0x799A.</p>
+<div class="eq">word = trunc(32768 × x)           x = word / 32768<br>percent form (BMTune): word = trunc((p + 100) / 100 × 32768)</div>
+<div class="calc"><h4>Q15</h4>
+<label>multiplier<input id="q-m" type="number" step="0.001" value="0.95"></label><label>percent<input id="q-p" type="number" step="0.1" value="-5"></label><label>word (hex)<input id="q-w"></label>
+<div class="row"><div class="out" id="q-out"></div><div id="q-tab"></div></div></div>
+
+<h2>Table interpolation</h2>
+<p>Fuel and ignition maps are 2-D tables of rpm rows by MAP columns. The ECU finds the four cells around the operating point and blends them <b>bilinearly</b>:</p>
+<div class="eq">fx = (x − x[i]) / (x[i+1] − x[i])      fy = (y − y[j]) / (y[j+1] − y[j])<br>z = (1−fx)(1−fy)·z[i][j] + (1−fx)·fy·z[i][j+1] + fx(1−fy)·z[i+1][j] + fx·fy·z[i+1][j+1]</div>
+<p>Outside the axes the value is held at the edge. The real ECU works in integers (fractions in 1/256), so its result can differ by a count from the float result below.</p>
+<div class="calc"><h4>Bilinear lookup (edit any cell)</h4>
+<label>rpm<input id="t-x" type="number" value="2750"></label><label>MAP kPa<input id="t-y" type="number" value="90"></label>
+<div class="row"><div id="t-grid"></div><div><div class="out" id="t-out"></div><div id="t-chart"></div></div></div></div>
+
+<script src="assets/formulas-lib.js"></script><script src="tests/formulas.test.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const hx=(n,w)=>Math.round(n).toString(16).toUpperCase().padStart(w||2,"0");
+const num=(id,d)=>{const v=parseFloat($(id).value);const ok=isFinite(v);$(id).classList.toggle("bad",!ok);return ok?v:d};
+const tbl=(head,rows,hl)=>"<table><tr>"+head.map(h=>`<th>${h}</th>`).join("")+"</tr>"+rows.map((r,i)=>`<tr class="${i===hl?"hl":""}">`+r.map(c=>`<td>${c}</td>`).join("")+"</tr>").join("")+"</table>";
+function chart(el,pts,cur,xl,yl){const W=300,H=170,p=30;const xs=pts.map(a=>a[0]),ys=pts.map(a=>a[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const X=x=>p+(x-x0)/(x1-x0||1)*(W-p-8),Y=y=>H-p-(y-y0)/(y1-y0||1)*(H-p-10);
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><polyline fill="none" stroke="#4cc2ff" stroke-width="2" points="${pts.map(a=>X(a[0])+","+Y(a[1])).join(" ")}"/>`;
+ s+=`<line x1="${p}" y1="${H-p}" x2="${W-8}" y2="${H-p}" stroke="#888"/><line x1="${p}" y1="10" x2="${p}" y2="${H-p}" stroke="#888"/>`;
+ s+=`<text x="${p}" y="${H-14}" font-size="9" fill="#888">${+x0.toFixed(1)}</text><text x="${W-40}" y="${H-14}" font-size="9" fill="#888">${+x1.toFixed(1)}</text><text x="2" y="${H-p}" font-size="9" fill="#888">${+y0.toFixed(1)}</text><text x="2" y="18" font-size="9" fill="#888">${+y1.toFixed(1)}</text><text x="${W/2-20}" y="${H-3}" font-size="9" fill="#888">${xl}</text><text x="34" y="16" font-size="9" fill="#888">${yl}</text>`;
+ if(cur)s+=`<circle cx="${X(cur[0])}" cy="${Y(cur[1])}" r="4" fill="#e5484d"/>`;
+ el.innerHTML=s+"</svg>"}
+// self-test
+(function(){const t=window.HF_TESTS;const b=$("st-badge");b.textContent=(t.total-t.failed)+" / "+t.total+" pass";b.className="testbadge "+(t.failed?"fail":"pass");
+ $("st-list").textContent=t.results.map(r=>(r.ok?"ok   ":"FAIL ")+r.name+(r.ok?"":`  got ${r.got}, want ${r.want}`)).join("\n")})();
+// 1 sensor bytes
+function sensors(){const b=Math.max(0,Math.min(255,Math.round(num("s-b",128)))),st=+$("s-step").value;
+ const row=x=>[x,HF.sensorVolts(x).toFixed(2),HF.mapKpa(x).toFixed(1),HF.tpsPct(x).toFixed(1),HF.battVolts(x).toFixed(2),HF.ignDeg(x).toFixed(2),HF.rpmByteToRpm(x)];
+ const r=row(b);$("s-out").textContent=`volts      ${r[1]} V\nMAP        ${r[2]} kPa  (${HF.mapMbar(b).toFixed(0)} mbar)\nTPS        ${r[3]} %\nbattery    ${r[4]} V\nignition   ${r[5]} °\nrpm byte   ${r[6]} rpm\ndelay      ${HF.delayMs(b)} ms\nhex        0x${hx(b)}`;
+ const rows=[];for(let k=-4;k<=4;k++){const x=b+k*st;if(x>=0&&x<=255)rows.push(row(x))}
+ $("s-tab").innerHTML=tbl(["byte","V","MAP kPa","TPS %","batt V","ign °","rpm byte"],rows,rows.findIndex(r=>r[0]===b))}
+["s-b","s-step"].forEach(i=>$(i).oninput=sensors);sensors();
+function enc(){const k=num("e-kpa",0),t=num("e-tps",0),v=num("e-v",0),g=num("e-ign",0);
+ $("e-out").textContent=`MAP ${k} kPa → byte ${HF.kpaToMapByte(k)} (0x${hx(HF.kpaToMapByte(k))})  back: ${HF.mapKpa(HF.kpaToMapByte(k)).toFixed(1)} kPa\nTPS ${t} % → byte ${HF.tpsByte(t)} (0x${hx(HF.tpsByte(t))})\nbattery ${v} V → byte ${HF.battByte(v)} (0x${hx(HF.battByte(v))})\nignition ${g}° → byte ${HF.ignByte(g)} (0x${hx(HF.ignByte(g))})  step = 0.25°`}
+["e-kpa","e-tps","e-v","e-ign"].forEach(i=>$(i).oninput=enc);enc();
+// 2 rpm
+function rpmShow(b,p){const rr=HF.rpmByteToRpm(b);const rows=[];for(let k=-3;k<=3;k++){const x=(b+k)&255;rows.push([hx(x),HF.rpmByteToRpm(x),k===3||b+k>=255?"":HF.rpmByteToRpm(Math.min(255,x+1))-HF.rpmByteToRpm(x)])}
+ $("r-tab").innerHTML=tbl(["byte","rpm","step to next"],rows,3);
+ const pts=[];for(let x=0;x<256;x++)pts.push([x,HF.rpmByteToRpm(x)]);chart($("r-chart"),pts,[b,rr],"rpm byte","rpm")}
+function rpmFromRpm(){const r=num("r-rpm",1000);const p=HF.periodFromRpm(r),b=HF.rpmToRpmByte(r);$("r-per").value=hx(p,4);$("r-byte").value=hx(b);
+ $("r-out").textContent=`period word ${p} (0x${hx(p,4)})\nrpm byte    0x${hx(b)} → ${HF.rpmByteToRpm(b)} rpm\nquantisation error ${HF.rpmByteToRpm(b)-r} rpm\nperiod back-converted ${HF.rpmFromPeriod(p).toFixed(1)} rpm`;rpmShow(b)}
+function rpmFromPer(){const p=parseInt($("r-per").value,16);if(!(p>0))return;$("r-rpm").value=Math.round(HF.rpmFromPeriod(p));rpmFromRpm();$("r-per").value=hx(p,4)}
+function rpmFromByte(){const b=parseInt($("r-byte").value,16);if(!(b>=0&&b<256))return;$("r-rpm").value=HF.rpmByteToRpm(b);rpmFromRpm();$("r-byte").value=hx(b)}
+$("r-rpm").oninput=rpmFromRpm;$("r-per").oninput=rpmFromPer;$("r-byte").oninput=rpmFromByte;rpmFromRpm();
+// 3 pulse
+function pulse(){const o={baseUs:num("p-base",0),overall:num("p-over",1),corrUs:num("p-corr",0),injMult:num("p-mult",1),volts:num("p-v",14.2)},rpm=num("p-rpm",1000);
+ const dead=HF.deadUs(HF.battByte(o.volts)),fuel=o.injMult*(o.baseUs*o.overall+o.corrUs),tot=fuel+dead;
+ $("p-out").textContent=`fuel part   ${fuel.toFixed(0)} µs\ndead time   ${dead.toFixed(0)} µs  (battery byte 0x${hx(HF.battByte(o.volts))})\npulse       ${tot.toFixed(0)} µs = ${(tot/1000).toFixed(2)} ms\n            ${(tot/3.2).toFixed(0)} counts (P28, 3.2 µs)\nduty        ${HF.dutyPct(tot,rpm).toFixed(1)} % at ${rpm} rpm`+(HF.dutyPct(tot,rpm)>100?"\n!! over 100 %: the injector cannot deliver this":"");
+ const rows=[],pts=[];for(let v=8;v<=16;v+=1){const d=HF.deadUs(HF.battByte(v)),t=o.injMult*(o.baseUs*o.overall+o.corrUs)+d;rows.push([v+" V",d.toFixed(0),t.toFixed(0),HF.dutyPct(t,rpm).toFixed(1)+" %"]);}
+ for(let v=8;v<=16;v+=.25){const t=o.injMult*(o.baseUs*o.overall+o.corrUs)+HF.deadUs(HF.battByte(v));pts.push([v,t])}
+ $("p-tab").innerHTML=tbl(["battery","dead µs","pulse µs","duty"],rows,Math.round(Math.min(16,Math.max(8,o.volts)))-8);chart($("p-chart"),pts,[Math.min(16,Math.max(8,o.volts)),tot>0?tot:0],"battery V","pulse µs")}
+["p-base","p-over","p-corr","p-mult","p-v","p-rpm"].forEach(i=>$(i).oninput=pulse);pulse();
+// 4 swap
+function swap(){const o=num("i-old",240),n=num("i-new",440),po=num("i-po",45),pn=num("i-pn",45);const m=HF.injMult(o,n);
+ $("i-out").textContent=`INJ_MULT ${m}  → Q15 0x${hx(HF.q15(m),4)}\ncranking / tip-in trim ${HF.crankTipTrimPct(o,n)} %\nflow at new pressure ×${HF.pressureFlow(pn,po).toFixed(3)}\n  → effective ${(n*HF.pressureFlow(pn,po)).toFixed(0)} cc/min`;
+ const rows=[];[240,310,370,440,550,650,800,1000].forEach(c=>rows.push([c,HF.injMult(o,c),"0x"+hx(HF.q15(HF.injMult(o,c)),4),HF.crankTipTrimPct(o,c)+" %"]));
+ $("i-tab").innerHTML=tbl(["new cc/min","INJ_MULT","Q15","crank / tip-in trim"],rows,rows.findIndex(r=>r[0]===n))}
+["i-old","i-new","i-po","i-pn"].forEach(i=>$(i).oninput=swap);swap();
+// 5 q15
+function qm(){const m=num("q-m",1);const w=HF.q15(m);$("q-w").value=hx(w,4);$("q-p").value=+((m-1)*100).toFixed(3);qshow(w)}
+function qp(){const p=num("q-p",0);const w=HF.q15FromPercent(p);$("q-w").value=hx(w,4);$("q-m").value=+HF.fromQ15(w).toFixed(4);qshow(w)}
+function qw(){const w=parseInt($("q-w").value,16);if(!(w>=0))return;$("q-m").value=+HF.fromQ15(w).toFixed(4);$("q-p").value=+((w/32768-1)*100).toFixed(2);qshow(w)}
+function qshow(w){$("q-out").textContent=`word 0x${hx(w,4)} = ${w}\nmultiplier ${HF.fromQ15(w).toFixed(5)}\nresolution of one count: ${(100/32768).toFixed(4)} %`;
+ const rows=[];for(let k=-3;k<=3;k++){const x=Math.max(0,Math.min(65535,w+k));rows.push(["0x"+hx(x,4),(x/32768).toFixed(5),((x/32768-1)*100).toFixed(3)+" %"])}$("q-tab").innerHTML=tbl(["word","×","%"],rows,3)}
+$("q-m").oninput=qm;$("q-p").oninput=qp;$("q-w").oninput=qw;qm();
+// 6 interpolation
+const XS=[800,2000,3500,5000],YS=[40,70,100,130];const Z=[[2400,3300,4300,5200],[2300,3600,5000,6300],[2400,4000,5600,7000],[2600,4300,6000,7500]];
+function gridBuild(){let h='<table><tr><th>rpm \\ kPa</th>'+YS.map(y=>`<th>${y}</th>`).join("")+"</tr>";
+ Z.forEach((r,i)=>{h+=`<tr><th>${XS[i]}</th>`+r.map((c,j)=>`<td data-c="${i},${j}"><input type="number" value="${c}" style="width:5rem"></td>`).join("")+"</tr>"});$("t-grid").innerHTML=h+"</table>";
+ $("t-grid").querySelectorAll("input").forEach(inp=>inp.oninput=()=>{const[i,j]=inp.parentNode.dataset.c.split(",").map(Number);const v=parseFloat(inp.value);if(isFinite(v))Z[i][j]=v;interp()})}
+function interp(){const x=num("t-x",0),y=num("t-y",0);const r=HF.bilinear(XS,YS,Z,x,y);
+ $("t-grid").querySelectorAll("td").forEach(td=>{const[i,j]=td.dataset.c.split(",").map(Number);td.classList.toggle("hl",(i===r.i||i===r.i+1)&&(j===r.j||j===r.j+1))});
+ $("t-out").textContent=`cell [${r.i}][${r.j}], fraction x ${r.fx.toFixed(3)}, y ${r.fy.toFixed(3)}\nweights  ${r.w.map(w=>w.toFixed(2)).join("  ")}\nresult   ${r.value.toFixed(1)}`;
+ const pts=[];for(let a=XS[0];a<=XS[3];a+=50)pts.push([a,HF.bilinear(XS,YS,Z,a,y).value]);chart($("t-chart"),pts,[Math.min(Math.max(x,XS[0]),XS[3]),r.value],"rpm (at this MAP)","value")}
+$("t-x").oninput=interp;$("t-y").oninput=interp;gridBuild();interp();
+</script>
+</main><script src="assets/site.js"></script></body></html>
