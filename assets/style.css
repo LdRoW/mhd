@@ -94,3 +94,24 @@ dl.spec{display:grid;grid-template-columns:max-content 1fr;gap:.2rem 1.2rem;marg
 .plug .info{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem;min-height:5.2rem;margin-top:.6rem}
 .plug .info .sw{display:inline-block;width:3.2rem;height:.9rem;border-radius:3px;border:1px solid #3a4656;vertical-align:-2px;margin-right:.4rem}
 .plug .scroller{overflow-x:auto}
+/* trouble-code explorer */
+.dtc-wrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem;margin:1rem 0}
+.dtc-view{position:relative;background:radial-gradient(ellipse at 50% 40%,#232c38,#0b0f14);border-radius:8px;overflow:hidden}
+.dtc-3d{display:block;width:100%;height:clamp(280px,52vw,460px);image-rendering:pixelated;touch-action:none;cursor:grab}
+.dtc-over{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.dtc-label{position:absolute;transform:translateX(-50%);background:#000c;color:#ffe878;border:1px solid #ffe87866;border-radius:4px;padding:0 .45rem;font:12px/1.7 ui-monospace,Menlo,monospace;white-space:nowrap;pointer-events:none}
+.dtc-lamp{position:absolute;right:.7rem;top:.7rem;font:700 12px/1 ui-monospace,Menlo,monospace;border:2px solid #4a3410;color:#6b4c18;border-radius:6px;padding:.45rem .55rem}
+.dtc-lamp.lit{background:#ffb014;border-color:#ffd36b;color:#241800;box-shadow:0 0 18px #ffb014aa}
+.dtc-key{position:absolute;left:.7rem;bottom:.4rem;font-size:.72rem;color:#8b98a7;pointer-events:none}.dtc-key .k1{color:#4cc2ff}.dtc-key .k2{color:#ffb014}
+.dtc-codes{gap:.35rem;margin:.8rem 0}
+.dtc-codes .chip{min-width:2.6rem;font-family:ui-monospace,Menlo,monospace}
+.dtc-codes .chip.dtc-dead{opacity:.45;text-decoration:line-through}
+.dtc-codes .chip.dtc-off{border-style:dashed}
+.dtc-codes .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;opacity:1}
+.tag.dtc-live{border-color:var(--ok);color:var(--ok)}.tag.dtc-off{border-color:var(--warn);color:var(--warn)}
+.dtc-info h4{margin:.4rem 0;font-size:1.05rem}.dtc-info h4 b{color:var(--acc);font-size:1.5rem;margin-right:.4rem}
+.dtc-strip svg{display:block;width:100%;height:28px;border-radius:4px}
+.dtc-flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.6rem}
+.dtc-flow li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;transition:border-color .3s,box-shadow .3s}
+.dtc-flow li b{display:block}.dtc-flow li span{font-size:.86rem;color:var(--mute)}
+.dtc-flow li.on{border-color:var(--acc2);box-shadow:0 0 0 1px var(--acc2)}

@@ -8,8 +8,11 @@ ecu/*.html          one page per OBD1 ECU (generated): photos, plug map, ROM lis
 roms.html, roms/*.html  index and one page per ROM image; roms/bin/ holds the binaries
 firmware/hts.html   Honda Tuning Suite 1.15: ROM, calibration map, code index, RAM
 firmware/crome.html Crome Gold: ROM, switch bytes, tables, RAM
-assets/             style.css, site.js (header + "on this page" list), plug.js (plug map), fw.js, formulas-lib.js, data/, img/ecu/
-scripts/            build_ecus.py (ecus.html, ecu/*, roms.html, roms/*), prep_pgmfi.py (one-off import of ROMs and maps into roms.json / maps.json), build_data.py (assets/data/*.js from the reverse-engineering sources)
+assets/             style.css, site.js (header + "on this page" list), plug.js (plug map), fw.js, formulas-lib.js,
+                    dtc.js (WebGL trouble-code explorer on firmware/hts.html; data in data/hts-dtc.js, hand-written;
+                    model in data/engine-mesh.js, built from scripts/engine.sculta by scripts/build_engine.py), data/, img/ecu/
+scripts/            build_ecus.py (ecus.html, ecu/*, roms.html, roms/*), prep_pgmfi.py (one-off import of ROMs and maps into roms.json / maps.json), build_data.py (assets/data/*.js from the reverse-engineering sources), build_engine.py (engine model, needs
+                    Sculta: github.com/wrong-nebula/sculta)
 tests/              formulas.test.js (runs in the browser on formulas.html, in node, or with tests/run.py)
 ```
 

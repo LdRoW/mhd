@@ -2,6 +2,43 @@
 <h1>Honda Tuning Suite 1.15</h1>
 <p class="lead">HTS is the stock Civic / Integra P28 program with a calibration block that tuning software (BMTune) edits <b>in place</b>. It is also built for the P13 board. A "parameter" is a fixed ROM address that the stock code reads; there is no code generation and no checksum on this ROM class.</p>
 
+<h2>Trouble codes (DTC)</h2>
+<p>HTS keeps the stock Honda self-diagnosis. A check sets a bit, the bit has to stay set for a while, and only then is the code stored and blinked on the check-engine lamp. Pick a code, or click a part of the engine. Drag to turn it.</p>
+<div id="dtc">
+<div class="dtc-wrap">
+<div class="dtc-view"><canvas class="dtc-3d" aria-label="Model of the engine with its sensors, the ECU and the check-engine lamp"></canvas><canvas class="dtc-over"></canvas><span class="dtc-label"></span><span class="dtc-lamp">CHECK</span><span class="dtc-key">B16B-style layout, not to scale · <b class="k1">●</b> signal to ECU · <b class="k2">●</b> ECU to lamp</span></div>
+<div class="filter dtc-codes"></div>
+<div class="dtc-info"></div>
+<div class="dtc-strip"></div>
+</div>
+
+<h3>From a bad signal to a blinking lamp</h3>
+<ol class="dtc-flow">
+<li><b>1 · Check</b><span>The main loop tests sensor ranges and feedback lines; the crank and injector interrupts test pulse order.</span></li>
+<li><b>2 · Flag</b><span>Sensor faults set a <i>pending</i> bit (<code>0xB0..0xB3</code>), pulse faults a <i>latched</i> bit (<code>0xB4, 0xB5</code>).</span></li>
+<li><b>3 · Wait</b><span>One pending code at a time gets the timer <code>0x2CB</code> (delay per code at <code>0x6BEA</code>). If the fault goes away, it is dropped.</span></li>
+<li><b>4 · Confirm</b><span><code>0xF4</code> remembers the code; it must time out a second time (5 steps) before it counts.</span></li>
+<li><b>5 · Store</b><span>Bit set in <code>0x11A</code>, <code>0x212</code> and <code>0x31E</code>, checksum at <code>0x354</code>, one freeze frame at <code>0x345</code>.</span></li>
+<li><b>6 · Act</b><span>Lamp blinks the number, fail-safe values replace the sensor, datalog bytes 12..15 show the bits.</span></li>
+</ol>
+<ul>
+<li><b>Numbering</b>: the internal check number is not the Honda code. The ROM translates it with the table at <code>0x6C1B</code>; stored bit <code>n-1</code> is code <code>n</code>, except that 25, 26, 27 and 29 are blinked as 35, 36, 41 and 43.</li>
+<li><b>Lamp</b>: codes are blinked in ascending order, long blinks for the tens and short for the ones. With the service check connector jumpered the dash lamp (<code>P1.4</code>) follows the pattern, and stays on steadily when nothing is stored. The same jumper can lock ignition timing (<code>Lockigndeg</code>).</li>
+<li><b>Memory</b>: the stored copy at <code>0x31E..0x321</code> survives a restart. Serial command <code>5x</code> clears it (reply <code>50</code>), as does removing the ECU's backup power.</li>
+<li><b>Guard</b>: every pass checks the copies against each other and their checksums; a mismatch resets the ECU (trap <code>0x43</code>).</li>
+<li><b>VTEC</b>: stored codes 3–6, 8, 15–17, 21 and 22 would keep VTEC off, but the stock <code>DCode21</code> byte (<code>0x611E</code> = <code>0xFF</code>) overrides that.</li>
+</ul>
+
+<h3>All codes</h3>
+<div class="dtc-table"></div>
+
+<div class="calc"><h4>Decode the datalog MIL bytes</h4>
+<label>Bytes 12..15 (hex)<input class="dtc-bytes" value="40 00 00 00" spellcheck="false"></label>
+<div class="out dtc-decoded"></div></div>
+
+<div class="note">Source: the C translation of the ROM (<code>background.c</code>, <code>engine.c</code>, <code>crank.c</code>), parts of which have not yet been compared against the original code, and the ROM's tables. Code 14 was reproduced in the simulator. Delays assume the 0.1 s step that the measured blink lengths give. Nothing here was checked on a car.</div>
+</div>
+
 <h2>ROM</h2>
 <h3>Image layout (32 KB, address = file offset)</h3>
 <table>
@@ -126,5 +163,5 @@
 <tr><td>33..37</td><td>VE fuel, ECT / IAT / gear ignition, gear fuel corrections</td><td>162, 412, 252, 253, 23B</td></tr>
 <tr><td>40..42</td><td>boost base duty, duty, target</td><td>41B, 41C, 41A</td></tr>
 <tr><td>49, 50</td><td>IACV duty word</td><td>382</td></tr></table>
-<script src="../assets/data/hts-ram.js"></script><script src="../assets/data/hts-cal.js"></script><script src="../assets/data/hts-code.js"></script><script src="../assets/fw.js"></script>
+<script src="../assets/data/hts-dtc.js"></script><script src="../assets/data/engine-mesh.js"></script><script src="../assets/dtc.js"></script><script src="../assets/data/hts-ram.js"></script><script src="../assets/data/hts-cal.js"></script><script src="../assets/data/hts-code.js"></script><script src="../assets/fw.js"></script>
 </main><script src="../assets/site.js"></script></body></html>
